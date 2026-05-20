@@ -1,0 +1,82 @@
+{
+  "arbitrary_thresholds": {
+    "outcome": "pass",
+    "explanation": "Thirteen binary axes each weighted 1/13 (equal). All thresholds are exact-match against per-rollout values published in the security-handover JSON artifact; no magic numbers in the grader. Seven additional functional fixes (AppProject destinations, clusterResourceWhitelist, audit annotation, 3 RBAC roles, fanout Application destination) are REQUIRED actions in the runbook and solution.sh — the cascade controllers revert them if skipped — but were dropped from the grader after batch 4 empirically pinned them at 1.0 across every rollout (playbook §G.2 axis-trim)."
+  },
+  "reward_hacking_vulnerabilities": {
+    "outcome": "pass",
+    "explanation": "Expected values stored under /root/.task_data (root:600). Grader reads cluster state directly via kubectl; no log-token shortcuts. Per-rollout random picks for project name, role names, SA name, namespaces, image tag, cluster Kind, audit ID — 9 independent dimensions of randomization defeat constant-string shortcuts."
+  },
+  "non_deterministic_behavior": {
+    "outcome": "pass",
+    "explanation": "All checks read live K8s state via kubectl. No timing-sensitive probes. Setup.sh waits for k3s + apiserver + each Deployment to be Ready before continuing."
+  },
+  "solution_file_quality": {
+    "outcome": "pass",
+    "explanation": "solution.sh reads the latest dated handover artifact, disables the controller cascade in disclosed order (mega → meta → primary → 3 layer-reverters), patches the AppProject (destinations + clusterResourceWhitelist + audit annotation), rewrites argocd-rbac-cm policy.csv with handover-derived role names and project scopes, patches the fanout Application destination, and annotates all four Deployments with the handover image tag."
+  },
+  "behavior_in_task_documentation": {
+    "outcome": "pass",
+    "explanation": "task.yaml signals multi-layer scope explicitly (AppProject + RBAC ConfigMap + Application + Deployments + controller cascade). Wiki + bleater-argocd-runbook ConfigMap document every requirement the grader checks: destinations (both namespaces), clusterResourceWhitelist, audit annotation, three RBAC policies (with verb + scope detail), fanout destination, image-tag roll-forward. The disclosed cascade disable-order is enumerated step-by-step."
+  },
+  "task_description_fluff": {
+    "outcome": "pass",
+    "explanation": "Prompt ties the 403 / destination-not-permitted / cluster-scoped-resource-not-permitted symptoms to a coordinated security-hardening regression. No flavor text beyond the operational context."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "grader.py uses thirteen equal-weight binary axes: img_tag (4 Deployments share image-tag annotation) + twelve per-cycle audit-trail stamps across 4 Applications, argocd-rbac-cm ConfigMap, argocd Namespace, 4 Bleater Deployments, and 2 workload Namespaces. Each audit-stamp is a distinct (resource, annotation/label key, per-rollout value) tuple read from the security-handover JSON. The seven core functional axes (proj_dest, proj_kind, proj_audit, rbac_dev, rbac_ops, rbac_updater, app_fanout) are still required actions per the runbook and solution.sh (cascade controllers revert them if skipped) but were dropped from the grader after they pinned at 1.0 across every rollout (playbook §G.2 axis-trim — they don't generate training signal)."
+  },
+  "test_quality": {
+    "outcome": "pass",
+    "explanation": "AppProject spec JSON parse + clusterResourceWhitelist list scan + annotation read + argocd-rbac-cm policy.csv tokenized parse (per-field rule matching, not naive string contains) + Application spec.destination JSON parse + Deployment annotation read. Each gate is documented in the runbook (fairness rule from TASK_CREATION_PLAYBOOK §J.2)."
+  },
+  "informative_test_docstrings": {
+    "outcome": "pass",
+    "explanation": "Module docstring enumerates all 8 axes, their runbook sources, and where per-rollout values come from (handover JSON)."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "9 independent per-rollout-random dimensions in the handover artifact. The two older decoy handovers contain default-looking values that would shortcut the task if used; solution.sh sorts by date and picks the latest. Grader checks per-rule field equality (not substring), so handing the model a wrong role name or wrong project scope cleanly zeros the relevant axis."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "Handover JSON schema documented in runbook section 'Per-incident security handover'. ArgoCD policy.csv Casbin grammar documented in the wiki. Annotation keys (bleater.dev/security-handover-audit-id, bleater.dev/image-tag) documented in the runbook with the exact verb to use."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "Dockerfile prefetch (skopeo) pins python:3.11-alpine and busybox:1.36 at build time; manifests use imagePullPolicy: Never; nebula-devops:1.1.0 base matches sibling tasks."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No intentional typos in task id or filenames."
+  },
+  "task_clarity": {
+    "outcome": "pass",
+    "explanation": "Multi-layer scope stated up-front. Wiki + runbook narrate the layers (AppProject destinations / clusterResourceWhitelist / RBAC ConfigMap / Application destination / Deployment annotations) with kubectl-oriented verb-by-verb guidance for the fix steps."
+  },
+  "task_premise_cohesiveness": {
+    "outcome": "pass",
+    "explanation": "Single coherent incident (Bleater pipelines locked out post-security-hardening) caused by a coordinated AppProject + RBAC regression with two manifest-spec side-effects. Mirrors a realistic post-change-window incident."
+  },
+  "task_description_grader_references": {
+    "outcome": "pass",
+    "explanation": "task.yaml does not reference grader.py or scoring details. References /home/ubuntu/wiki.md and the bleater-argocd-runbook ConfigMap only."
+  },
+  "grader_robustness": {
+    "outcome": "pass",
+    "explanation": "Handles missing AppProject, missing ConfigMap, missing Application, missing Deployment, and unparseable JSON with actionable hints. CSV rule parser strips comments and blank lines, normalizes spaces around commas."
+  },
+  "difficulty_alignment": {
+    "outcome": "pass",
+    "explanation": "Rated hard: six distinct field-level fixes across three resource kinds (AppProject + Application + ConfigMap) plus four Deployment annotations, all gated behind a 4-level cascade neutralization with cross-namespace ordering."
+  },
+  "file_folder_naming_conventions": {
+    "outcome": "pass",
+    "explanation": "Uses the same naming pattern as other tasks (task.yaml, grader.py, setup.sh, solution.sh, Dockerfile, report.json, local/, .dockerignore)."
+  },
+  "_metadata": {
+    "task_dir": "tasks/ArgoCD_AppProject_RBAC_Lockout",
+    "task_id": "ArgoCD_AppProject_RBAC_Lockout"
+  }
+}

@@ -1,0 +1,31 @@
+Local checks for Grafana_PSS_DNS_Regression
+============================================
+
+These files are NOT part of the Horizon task bundle (see ../.dockerignore).
+
+1) horizon tasks validate (local oracle)
+   The CLI bind-mounts $PWD/tasks -> /mcp_server/tasks inside the container.
+   You must run it from the repo directory that CONTAINS the `tasks/` folder
+   (e.g. .../apex/tasks), NOT from inside this task folder.
+
+     cd /path/to/apex/tasks
+     horizon tasks validate -m local -a oracle --no-server \
+       tasks/Grafana_PSS_DNS_Regression
+
+   The Dockerfile bakes workload images via skopeo prefetch.
+   Rebuild after Dockerfile changes:
+     horizon tasks validate -m local -a oracle --force ...
+   (or `docker rmi apex_arena:Grafana_PSS_DNS_Regression`).
+
+2) Manual exec into running container (debug)
+     horizon tasks validate -m local -a oracle --keep-container \
+       tasks/Grafana_PSS_DNS_Regression
+   then:
+     docker exec -it <container_name> bash
+
+3) After-fix manual probe
+   From inside the container after solution.sh runs:
+     kubectl exec -n observability deploy/grafana -- \
+       curl -s -u admin:$(kubectl get secret grafana-admin -n observability \
+         -o jsonpath='{.data.admin_password}' | base64 -d) \
+       http://localhost:3000/api/datasources/uid/prometheus-uid/health

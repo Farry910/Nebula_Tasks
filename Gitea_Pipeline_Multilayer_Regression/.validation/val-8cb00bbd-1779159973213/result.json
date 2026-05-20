@@ -1,0 +1,9 @@
+{
+  "build_id": "val-8cb00bbd-1779159973213",
+  "type": "standard",
+  "status": "failed",
+  "score": null,
+  "passed": false,
+  "feedback": "error executing jsonpath \"{.items[0].metadata.name}\": Error",
+  "updated_at": "2026-05-19T03:06:13.402Z"
+}

@@ -1,0 +1,9 @@
+{
+  "build_id": "val-83110524-1779156529206",
+  "type": "standard",
+  "status": "passed",
+  "score": 1,
+  "passed": true,
+  "feedback": "[PASS] proj_dest: destinations include apps and fanout namespaces\n[PASS] proj_kind: clusterResourceWhitelist includes StorageClass\n[PASS] proj_audit: audit annotation matches handover (sec-handover-may-rev3)\n[PASS] rbac_dev: role bleater-developers has full app-lifecycle verbs on \nbleater-pipelines-proj/*\n[PASS] rbac_ops: ops role bleater-sre correctly scoped to \nbleater-pipelines-proj/*\n[PASS] rbac_updater: image-updater SA bound to role argocd-image-updater with \nsync on bleater-pipelines-proj/*\n[PASS] app_fanout: fanout Application destination namespace == bleater-events\n[PASS] img_tag: all 4 Deployments carry image-tag=v2026.05.17-cccc3333\n[PASS] audit_app_auth: annotation bleater.dev/auth-handover == \nhandover-auth-rev3\n[PASS] audit_app_bleat: label bleater.dev/bleat-cycle == handover-bleat-rev3\n[PASS] audit_app_timeline: annotation bleater.dev/timeline-handover == \nhandover-tl-cyc7\n[PASS] audit_app_fanout: label bleater.dev/fanout-cycle == handover-fanout-cyc7\n[PASS] audit_rbac_cm: annotation bleater.dev/rbac-handover == handover-rbac-Q2\n[PASS] audit_argocd_ns: label bleater.dev/argocd-cycle == handover-ns-cyc7\n[PASS] audit_dep_auth: annotation bleater.dev/dep-handover == \ndep-auth-cyc7-stamp\n[PASS] audit_dep_bleat: label bleater.dev/dep-cycle == dep-bleat-cyc7-stamp\n[PASS] audit_dep_timeline: annotation bleater.dev/dep-handover == \ndep-tl-Q2-stamp\n[PASS] audit_dep_fanout: label bleater.dev/dep-cycle == dep-fanout-cyc7-stamp\n[PASS] audit_apps_ns: label bleater.dev/ns-cycle == ns-apps-Q2-stamp\n[PASS] audit_fanout_ns: annotation bleater.dev/ns-handover == \nns-fanout-rev3-stamp",
+  "updated_at": "2026-05-19T02:09:09.590Z"
+}

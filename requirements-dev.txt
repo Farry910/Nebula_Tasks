@@ -1,0 +1,2 @@
+# See parent directory: ../requirements-dev.txt (apex/tasks/requirements-dev.txt)
+# Horizon venv path (typical clone layout): ../horizon_env/bin/activate

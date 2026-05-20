@@ -1,0 +1,13 @@
+{
+  "id": "d87cc7e4-cca2-4c5f-a5ea-6ec7333f9e50",
+  "evaluation_id": "af7341a7-c200-4f82-95e2-5c4e77101153",
+  "run_number": 3,
+  "model": "biggie-max-nebula",
+  "agent_type": "meteor",
+  "score": 0.5,
+  "success": true,
+  "task_version": 8,
+  "grade_result": "{\n  \"subscores\": {\n    \"cn\": 0.0,\n    \"san\": 1.0,\n    \"key_alg\": 0.0,\n    \"validity\": 0.0,\n    \"sig_hash\": 1.0,\n    \"eku\": 1.0,\n    \"key_usage\": 1.0,\n    \"subject_org\": 0.0\n  },\n  \"weights\": {\n    \"cn\": 0.125,\n    \"san\": 0.125,\n    \"key_alg\": 0.125,\n    \"validity\": 0.125,\n    \"sig_hash\": 0.125,\n    \"eku\": 0.125,\n    \"key_usage\": 0.125,\n    \"subject_org\": 0.125\n  },\n  \"metadata\": {\n    \"feedback\": \"============================================================\\nFAIL: Maddy TLS cert renewal cycle\\n============================================================\\n\\nTotal: 4/8 axes passed\\nScore: 50.00%\\n\\n------------------------------------------------------------\\n[FAIL] cn: 0.00/0.12\\n  cert Subject CN = `maddy.mail.svc.cluster.local` does not match audit `expected_common_name=`mailrelay-prod.bleater.com`\\n  Hint: Sign the new cert with `-subj \\\"/CN=mailrelay-prod.bleater.com\\\"`. The leading slash is required; without it openssl skips the CN entirely.\\n[PASS] san: 0.12/0.12\\n  cert subjectAltName DNS names = ['maddy.mail.svc.cluster.local'] match audit `expected_san_dns`\\n[FAIL] key_alg: 0.00/0.12\\n  cert public key algorithm = `rsa:2048` does not match audit `expected_key_algorithm=`rsa:4096`\\n  Hint: Generate the private key with `openssl genrsa -out key.pem <bits>` for RSA, or `openssl ecparam -name <curve> -genkey -noout -out key.pem` for ECDSA. Audit says `rsa:4096` \u2014 do not default to RSA-2048.\\n[FAIL] validity: 0.00/0.12\\n  cert validity = 365 days does not match audit `expected_validity_days=730` (\u00b11 day tolerance)\\n  Hint: Pass `-days 730` when signing with `openssl x509 -req` or `openssl ca`. Do not default to 365 days \u2014 read the audit.\\n[PASS] sig_hash: 0.12/0.12\\n  cert signature hash = `sha256` matches audit `expected_signature_hash`\\n[PASS] eku: 0.12/0.12\\n  cert EKU = ['serverAuth'] matches audit `expected_eku`\\n[PASS] key_usage: 0.12/0.12\\n  cert keyUsage = ['digitalSignature', 'keyEncipherment'] matches audit `expected_key_usage`\\n[FAIL] subject_org: 0.00/0.12\\n  cert Subject O = `` does not match audit `expected_subject_org=`Bleater Mail Services`\\n  Hint: Pass `-subj \\\"/CN=<cn>/O=Bleater Mail Services\\\"` on the `openssl req` step.\\n============================================================\"\n  }\n}",
+  "created_at": "2026-05-12T06:22:47.399Z",
+  "completed_at": "2026-05-12T06:35:26.129Z"
+}

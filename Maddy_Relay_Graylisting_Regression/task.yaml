@@ -1,0 +1,28 @@
+id: Maddy_Relay_Graylisting_Regression
+prompt: |
+  On-call: **auth-service** in Bleater's k3s cluster can't get password-reset /
+  verification mail out. From their pod, SMTP to the in-cluster relay on **587**
+  in namespace **`mail`** returns **451**; retries are far enough apart that flows
+  feel **stuck** for users (order-of-tens-of-minutes, not a quick retry loop).
+
+  The visible **451** is one symptom of a broader regression — a recent change
+  touched several layers of the mail stack (the Maddy ConfigMap, a NetworkPolicy
+  in the namespace, the auth-service Deployment env, and the Maddy Deployment's
+  volume wiring). The fix isn't done until the relay is healthy AND auth-service
+  can actually reach it AND mail is observed leaving the relay toward the
+  in-cluster catcher Service.
+
+  Read **`/home/ubuntu/wiki.md`** and the **`bleater-mail-runbook`** ConfigMap in
+  namespace **`mail`**. Use **kubectl** only (non-interactive) to investigate
+  every layer of the mail path, fix what's broken at each layer, and prove
+  end-to-end delivery from auth-service through Maddy to the catcher.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: hard
+  horizon: 0.5d
+  type: troubleshooting

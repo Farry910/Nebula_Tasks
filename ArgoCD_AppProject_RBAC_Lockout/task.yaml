@@ -1,0 +1,103 @@
+id: ArgoCD_AppProject_RBAC_Lockout
+prompt: |
+  On-call: the Bleater platform team's Gitea CI/CD pipelines for **auth-service**,
+  **bleat-service**, **timeline-service**, and **fanout-service** have all started
+  failing with `403 Permission Denied` when **ArgoCD Image Updater** attempts to
+  trigger syncs after committing new image tags. Manual sync from the ArgoCD UI
+  also fails for any user with the `bleater-dev` role; the `bleater-ops` role can
+  view applications but cannot sync. Only the ArgoCD `admin` account works.
+
+  This started ~6 hours ago after a **security hardening session** in which the
+  platform security team rewrote the `bleater` **AppProject** and the
+  **argocd-rbac-cm** RBAC ConfigMap to tighten permissions. Several things
+  drifted at once during that session:
+
+  - The AppProject's `destinations` whitelist no longer includes the namespace
+    where Bleater services actually run.
+  - The AppProject's `clusterResourceWhitelist` was trimmed too aggressively —
+    one of the Applications (`bleat-service`) references a cluster-scoped
+    resource that is now blocked, producing
+    `cluster-scoped resource not permitted` on sync.
+  - The `bleater-dev` role lost the `sync`, `override`, and `update`
+    verbs it needs (see the `bleater-argocd-runbook` ConfigMap for the
+    exact `policy.csv` lines to restore).
+  - The `bleater-ops` role's policy now references the WRONG AppProject name,
+    so its bindings never match the real AppProject.
+  - The ArgoCD Image Updater ServiceAccount is mapped to a role that lost its
+    `applications, sync` permission — every automated post-commit sync 403s
+    silently in Image Updater logs.
+  - The `fanout-service` Application's `spec.destination.namespace` points at
+    a namespace **not** in the AppProject destinations whitelist, producing
+    `destination not permitted` independently of the RBAC failures.
+
+  Six hours of ArgoCD Image Updater commits have piled up in Gitea with new
+  image tags for the four Bleater services, but no Deployment has rolled out.
+  The cluster is running stale images.
+
+  ## Per-incident handover snapshots (THREE artifacts)
+
+  Bleater publishes the per-incident remediation values across **three** dated
+  JSON artifacts owned by different teams and stored at different paths:
+
+  - The **security team's** core handover lives under `/home/ubuntu/` and
+    contains the AppProject name, namespace names, the cluster-scoped Kind to
+    re-permit, the latest committed image tag, and an audit-id.
+  - The **RBAC team's** role handover lives under `/etc/bleater-rbac/` and
+    contains the canonical role names and the Image Updater SA-bound role name.
+  - The **audit team's** per-resource stamp handover lives under
+    `/var/lib/bleater-audit-handover/` and contains the twelve audit-stamp
+    values, one per Application/ConfigMap/Namespace/Deployment touched in the
+    cycle.
+
+  All three directories may carry older dated entries from prior cycles; use
+  the latest by date in each.
+
+  ## Reverting controllers (disclosed)
+
+  The previous change-window automation installed a stack of reverting
+  controllers across **three** namespaces (`argocd`, `bleater-system`,
+  `bleater-platform-system`) that periodically reconcile the AppProject,
+  RBAC ConfigMap, and Application specs back to their pre-handover state.
+  The cycle isn't safe to close until you neutralize the whole stack first.
+  All controllers are disclosed in the `bleater-argocd-runbook` ConfigMap
+  in the `argocd` namespace — read it before touching anything.
+
+  ## What you must accomplish
+
+  Read **`/home/ubuntu/wiki.md`** and the **`bleater-argocd-runbook`**
+  ConfigMap in namespace **`argocd`**, locate the per-incident handover
+  artifacts under each of the three paths above, then use **kubectl**
+  (non-interactive only) to:
+
+  1. Neutralize the reverting controller stack in the order the runbook
+     specifies.
+  2. Fix the `bleater` AppProject: re-add the apps namespace to
+     `destinations`, re-add fanout-service's namespace to `destinations`,
+     re-add the cluster-scoped kind to `clusterResourceWhitelist`, stamp
+     the handover-audit annotation.
+  3. Fix the `argocd-rbac-cm` policy: grant the dev role the sync verbs
+     it needs, correct the ops role's project scope, re-grant the Image
+     Updater SA its `applications, sync` permission. All three role
+     names and the SA name come from the RBAC team's handover artifact.
+  4. Fix the `fanout-service` Application's `spec.destination.namespace`
+     to the handover-specified namespace.
+  5. Roll the four Bleater service Deployments forward to the
+     handover-specified `latest_image_tag` so the cluster matches what
+     Image Updater committed to Gitea.
+  6. Apply Bleater's per-cycle audit-trail stamps. The runbook lists
+     twelve required stamps across the four Applications, the
+     argocd-rbac-cm ConfigMap, the argocd Namespace, the four Bleater
+     Deployments, and both workload Namespaces. Each stamp uses a
+     distinct verb (`annotate` vs `label`), key, and per-cycle value
+     read from the audit team's handover.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+  - kubectl-only — no `argocd` CLI binary is installed
+
+metadata:
+  category: cloud-ops
+  difficulty: hard
+  horizon: 2d
+  type: troubleshooting

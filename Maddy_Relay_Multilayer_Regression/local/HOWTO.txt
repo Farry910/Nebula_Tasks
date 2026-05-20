@@ -1,0 +1,44 @@
+Local checks for Maddy_Relay_Multilayer_Regression
+===================================================
+
+These files are NOT part of the Horizon task bundle (see ../.dockerignore).
+
+1) Static checks (no Docker, no Kubernetes)
+   From the task directory (parent of local/):
+
+     ./local/run_all.sh --static-only
+
+   Or:
+
+     ./local/validate_static.sh
+
+2) Mail stack smoke test (Docker Compose)
+   Requires Docker Engine (daemon running) and Compose:
+   - `docker compose` (plugin), or `docker-compose` on PATH, or
+   - a standalone v2 binary at `local/bin/docker-compose` (see GitHub releases).
+
+     ./local/run_all.sh
+
+   This starts MailHog + Maddy (fixed relay config) and runs an SMTP -> MailHog
+   verification container. MailHog UI: http://localhost:18025
+
+3) Full Kubernetes behavior
+   Matches Nebula only when run inside the nebula-devops image with k3s.
+   After cluster + setup.sh, use kubectl and (in the grading env) grader.py.
+
+4) horizon tasks validate (local oracle)
+   The CLI bind-mounts $PWD/tasks -> /mcp_server/tasks inside the container.
+   You must run it from the repo directory that CONTAINS the `tasks/` folder
+   (e.g. .../apex/tasks), NOT from inside this task folder.
+
+     cd /path/to/apex/tasks
+     horizon tasks validate -m local -a oracle --no-server \
+       tasks/Maddy_Relay_Multilayer_Regression
+
+   If you run from inside Maddy_Relay_Multilayer_Regression, setup.sh fails with:
+   cd: /mcp_server/tasks/Maddy_Relay_Multilayer_Regression: No such file or directory
+
+   setup.sh is bind-mounted from your repo.    The Dockerfile bakes workload images in via a skopeo prefetch stage. After changing
+   the Dockerfile (or if setup says prefetch is missing), rebuild the task image:
+   `horizon tasks validate -m local -a oracle --force ...` (or `docker rmi apex_arena:Maddy_Relay_Multilayer_Regression`).
+   Without prefetch layers, setup falls back to ctr pull and needs Docker Hub from the VM.

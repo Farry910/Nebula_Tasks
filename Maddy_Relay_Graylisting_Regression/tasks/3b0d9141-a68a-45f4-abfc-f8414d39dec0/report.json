@@ -1,0 +1,82 @@
+{
+  "arbitrary_thresholds": {
+    "outcome": "pass",
+    "explanation": "Weights are fixed (0.35 / 0.35 / 0.30). MailHog polling uses a bounded wall clock (120s) appropriate for 'within 60 seconds' delivery with buffer."
+  },
+  "reward_hacking_vulnerabilities": {
+    "outcome": "pass",
+    "explanation": "Expected MailHog endpoint is stored under /root/.task_data (model user should not rely on it). Functional checks require live SMTP acceptance and a matching MailHog message for a random subject."
+  },
+  "non_deterministic_behavior": {
+    "outcome": "pass",
+    "explanation": "MailHog delivery is polled with retries; SMTP uses explicit timeouts."
+  },
+  "solution_file_quality": {
+    "outcome": "pass",
+    "explanation": "solution.sh rewrites the ConfigMap, restarts Maddy, and verifies SMTP from the auth-service pod."
+  },
+  "behavior_in_task_documentation": {
+    "outcome": "pass",
+    "explanation": "task.yaml describes ConfigMap remediation, restart, 587 relay path, MailHog sink, marker lines, and 5m inbound window."
+  },
+  "task_description_fluff": {
+    "outcome": "pass",
+    "explanation": "Context ties symptoms (451, 30m window) to the required Kubernetes actions."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "grader.py checks maddy.conf content, SMTP behavior from auth-service, and MailHog receipt."
+  },
+  "test_quality": {
+    "outcome": "pass",
+    "explanation": "Checks are tied to concrete strings and end-to-end mail flow; avoids brittle log scraping."
+  },
+  "informative_test_docstrings": {
+    "outcome": "pass",
+    "explanation": "Module docstring summarizes scoring; helper functions have clear names."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "Random probe subject and MailHog verification reduce shortcutting; config must remove 451 reject."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "TASK:greylist marker format is documented in the runbook ConfigMap and task prompt."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "Manifests pin foxcpp/maddy:0.7.0 and mailhog/mailhog:v1.0.1; base image matches sibling tasks."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No intentional typos in task id or filenames."
+  },
+  "task_clarity": {
+    "outcome": "pass",
+    "explanation": "Clear kubectl-oriented steps, constraints, and verification expectations."
+  },
+  "task_premise_cohesiveness": {
+    "outcome": "pass",
+    "explanation": "Single coherent incident: mis-scoped greylist policy on the internal relay."
+  },
+  "task_description_grader_references": {
+    "outcome": "pass",
+    "explanation": "task.yaml does not reference grader.py or scoring."
+  },
+  "grader_robustness": {
+    "outcome": "pass",
+    "explanation": "Handles missing ConfigMap/pod, SMTP failures, and MailHog polling timeouts with actionable hints."
+  },
+  "difficulty_alignment": {
+    "outcome": "pass",
+    "explanation": "Rated easy: one ConfigMap, one rollout restart, and straightforward verification."
+  },
+  "file_folder_naming_conventions": {
+    "outcome": "pass",
+    "explanation": "Uses the same naming pattern as other tasks (task.yaml, grader.py, setup.sh, solution.sh, Dockerfile, report.json)."
+  },
+  "_metadata": {
+    "task_dir": "tasks/Maddy_Relay_Graylisting_Regression",
+    "task_id": "Maddy_Relay_Graylisting_Regression"
+  }
+}

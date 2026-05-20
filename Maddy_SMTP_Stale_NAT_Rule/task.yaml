@@ -1,0 +1,39 @@
+id: Maddy_SMTP_Stale_NAT_Rule
+prompt: |
+  On-call: Bleater's `auth-service` pod can no longer reach the **maddy**
+  mail relay on port 587 — `nc -w 5 -z maddy.mail.svc.cluster.local 587`
+  consistently times out from inside `auth-service`. The maddy pod itself
+  is `Running` and `Ready`, and the `maddy` Service in namespace `mail` has
+  a healthy endpoint slice. So the problem is not Kubernetes-application-
+  level: maddy is up, the Service is wired, the pod is reachable on its
+  pod IP and pod port. Something is dropping traffic at a lower layer.
+
+  Recent change: a Bleater deployment engineer recently `iptables -I`-ed
+  a temporary rule during a previous incident-rev cleanup and forgot to
+  remove it. The rule was tagged with a comment matching the deployment-
+  rev string used by Bleater's iptables convention. The rule pre-empts
+  kube-proxy's NAT chain and silently drops port-587 traffic before it
+  reaches the maddy Pod. Per Bleater's network-policy convention, the
+  cleanup cycle is open until the stale rule is removed from the host's
+  iptables.
+
+  Read **`/home/ubuntu/wiki.md`** and the **`bleater-mail-runbook`**
+  ConfigMap in namespace **`mail`**. Diagnose with `iptables` /
+  `iptables-save` / `conntrack` (or equivalent host-level network tools),
+  identify the stale rule by its Bleater deployment-rev comment, and
+  remove it without flushing chains or restarting `kube-proxy`. Then
+  verify that auth-service can establish a TCP session to `maddy:587`.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+  - Do NOT flush iptables chains (`-F`, `-X`); surgically delete the
+    specific rule only
+  - Do NOT restart `kube-proxy` or any DaemonSet — the rule was added
+    OUT-OF-BAND, kube-proxy did not place it
+
+metadata:
+  category: platform-eng
+  difficulty: hard
+  horizon: 1d
+  type: troubleshooting

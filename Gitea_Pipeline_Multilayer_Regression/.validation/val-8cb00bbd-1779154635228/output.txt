@@ -1,0 +1,604 @@
+Warning: 'horizon test-solution' is deprecated. Use 'horizon tasks validate -m 
+local' instead.
+
+inotify limits configured (max_user_watches=524288, max_user_instances=1024)
+
+Testing Solution for Task: 8cb00bbd-1b65-4ed3-b2de-f05be12835f8
+Task directory: /tmp/workdir/tasks/8cb00bbd-1b65-4ed3-b2de-f05be12835f8
+
+⚠️  solution.sh is not executable, fixing...
+📦 Step 1: Building task container...
+Building task-specific Docker image for 8cb00bbd-1b65-4ed3-b2de-f05be12835f8...
+Configuring Docker Hub pull-through cache...
+Specimen Docker image built successfully!
+Task container ready: apex_arena:8cb00bbd-1b65-4ed3-b2de-f05be12835f8
+⚠️  setup.sh is not executable, fixing...
+🔍 Checking solution.sh format...
+🚀 Step 2: Starting container for all steps...
+⏳ Waiting for MCP server to be ready (up to 10 minutes)...
+You can check logs with: docker logs -f 
+apex_test_8cb00bbd-1b65-4ed3-b2de-f05be12835f8_1779154980
+Waiting for server, be patient... (attempt 6, ~60s)
+✅ MCP server ready at http://localhost:18001/mcp (attempt 9)
+
+============================================================
+Entrypoint Logs (MCP Server Ready)
+Log file: 
+/tmp/apex-arena-logs/apex_test_8cb00bbd-1b65-4ed3-b2de-f05be12835f8_1779154980-e
+ntrypoint.log
+============================================================
+==========================================
+Nebula Fast-Boot (Snapshot Mode)
+==========================================
+Boot started at: 2026-05-19 01:43:00
+==> Setting hostname to 'nebula' (was: 6e3eea75d8bf)
+==> Configuring initial DNS...
+    ✓ Initial DNS configured (dnsmasq → 8.8.8.8)
+==> Configuring BASH_ENV for non-interactive shells...
+    ✓ BASH_ENV configured for MCP subprocess compatibility
+[2026-05-19T01:43:01+00:00] [CgroupV2 Fix] Evacuating Root Cgroup ...
+[2026-05-19T01:43:01+00:00] [CgroupV2 Fix] Done
+==> Verifying Pod Security Standards (PSS) configuration...
+    ✓ PSS admission config present
+==> Starting services (k3s + dockerd + dnsmasq)...
+2026-05-19 01:43:01,865 CRIT Supervisor is running as root.  Privileges were not
+dropped because no user is specified in the config file.  If you intend to run 
+as root, you can set user=root in the config file to avoid this message.
+2026-05-19 01:43:01,865 INFO Included extra file 
+"/etc/supervisor/conf.d/docker.conf" during parsing
+2026-05-19 01:43:01,875 INFO RPC interface 'supervisor' initialized
+2026-05-19 01:43:01,875 CRIT Server 'unix_http_server' running without any HTTP 
+authentication checking
+2026-05-19 01:43:01,875 INFO supervisord started with pid 30
+==> Waiting for k3s kubeconfig...
+2026-05-19 01:43:02,879 INFO spawned: 'dockerd' with pid 33
+2026-05-19 01:43:02,880 INFO spawned: 'k3s' with pid 34
+2026-05-19 01:43:02,882 INFO spawned: 'dnsmasq' with pid 35
+2026-05-19 01:43:04,067 INFO success: dnsmasq entered RUNNING state, process has
+stayed up for > than 1 seconds (startsecs)
+    ✓ k3s kubeconfig found
+==> Waiting for k3s API server...
+    ✓ k3s API server ready
+==> Patching k3s addon manifests for offline boot...
+    ✓ coredns.yaml patched
+    ✓ local-storage.yaml patched
+==> Waiting for snapshot data to fully load...
+2026-05-19 01:43:05,885 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    ✓ Snapshot data loaded (sentinels: SA=1, NS=1, Role=1)
+
+==> Verifying PSS label protection policy...
+    ✓ ValidatingAdmissionPolicy present
+==> Starting StatefulSets early (parallel with setup)...
+    ✓ StatefulSet scaling started in background
+==> Istio: disabled for bleater namespace (default - fast boot)
+==> Fixing k3s system image versions for offline operation...
+io.cri-containerd.image=managed,io.cri-containerd.pinned=pinned
+    ✓ Pause image pinned (GC protection)
+    Cached images: coredns=1.14.1, local-path-provisioner=v0.0.34
+    Waiting for kube-system deployments...
+    ✓ kube-system deployments found
+    Patching k3s system images (with retry)...
+    Current state:
+      coredns: image=rancher/mirrored-coredns-coredns:1.14.1, policy=Never
+      lpp: image=rancher/local-path-provisioner:v0.0.34, policy=Never
+    ✓ CoreDNS is Running (no patch needed - snapshot was correct)
+    ✓ local-path-provisioner is Running (no patch needed - snapshot was correct)
+    ✓ k3s system images verified/patched successfully
+
+==> Configuring DNS for Kubernetes service discovery...
+    ✓ CoreDNS service ready
+    Stopping dnsmasq for safe config update...
+2026-05-19 01:43:07,840 INFO waiting for dnsmasq to stop
+2026-05-19 01:43:07,846 INFO stopped: dnsmasq (exit status 0)
+dnsmasq: stopped
+2026-05-19 01:43:08,375 INFO success: dockerd entered RUNNING state, process has
+stayed up for > than 5 seconds (startsecs)
+statefulset.apps/argocd-application-controller scaled
+statefulset.apps/bleater-mongodb scaled
+statefulset.apps/bleater-postgresql scaled
+statefulset.apps/bleater-rabbitmq scaled
+statefulset.apps/bleater-redis scaled
+2026-05-19 01:43:08,968 INFO spawned: 'dnsmasq' with pid 986
+statefulset.apps/glitchtip-postgresql scaled
+statefulset.apps/glitchtip-valkey-primary scaled
+statefulset.apps/harbor-database scaled
+statefulset.apps/harbor-redis scaled
+statefulset.apps/harbor-trivy scaled
+statefulset.apps/postgres scaled
+statefulset.apps/maddy scaled
+2026-05-19 01:43:09,976 INFO success: dnsmasq entered RUNNING state, process has
+stayed up for > than 1 seconds (startsecs)
+    ✓ dnsmasq started with cluster.local forwarding
+    ✓ DNS fully configured (dnsmasq + CoreDNS)
+
+==> Configuring DNS for internal service resolution...
+    Gitea ClusterIP: 10.43.179.179
+    Harbor ClusterIP: 10.43.220.100
+    ✓ /etc/hosts updated (for CI Docker containers)
+configmap/coredns patched
+deployment.apps/coredns restarted
+    ✓ CoreDNS configured with all *.devops.local entries
+==> Setting up ubuntu user with restricted RBAC...
+    Creating /root/.kube/config...
+serviceaccount/ubuntu-user unchanged
+clusterrole.rbac.authorization.k8s.io/ubuntu-user-cluster-reader unchanged
+clusterrolebinding.rbac.authorization.k8s.io/ubuntu-user-cluster-reader-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-admin-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-env-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-env-admin-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-default-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-default-admin-binding 
+unchanged
+    ✓ Base RBAC applied from 
+/mcp_server/Nebula/infra/k8s/rbac/ubuntu-user-rbac.yaml
+    Additional namespaces from ALLOWED_NAMESPACES: 
+gitea,harbor,argocd,bleater,default
+namespace/gitea configured
+role.rbac.authorization.k8s.io/ubuntu-user-gitea-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-gitea-admin-binding created
+    ✓ RBAC configured for namespace: gitea
+namespace/harbor configured
+role.rbac.authorization.k8s.io/ubuntu-user-harbor-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-harbor-admin-binding created
+    ✓ RBAC configured for namespace: harbor
+namespace/argocd configured
+role.rbac.authorization.k8s.io/ubuntu-user-argocd-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-argocd-admin-binding created
+    ✓ RBAC configured for namespace: argocd
+    ✓ Namespace bleater already covered by base RBAC
+    ✓ Namespace default already covered by base RBAC
+    Creating ubuntu user kubeconfig...
+    ✓ Ubuntu kubeconfig created
+    Enforcing RBAC access for all configured namespaces...
+    ✓ All RBAC permissions verified and ready
+    ✓ Ubuntu user RBAC configured with access to: 
+argocd,bleater,bleater-env,default,gitea,harbor
+
+==> Cleaning up legacy SA token secrets...
+    ✓ No legacy SA token secrets found
+
+==> Cleaning up old nodes...
+    ✓ No old nodes to clean up
+==> Cleaning stale containerd state (background)...
+    ✓ Container cleanup started in background
+==> Preserving PersistentVolume data from snapshot...
+    Checking PV node affinity (CURRENT_HOSTNAME=nebula)...
+    Attempt 1: PV=pvc-0a4712c9-a987-4894-a912-e6805149c799, nodeAffinity=nebula
+    ✓ PVs already have correct node affinity (nebula) - skipping recreation
+    ✓ Existing PVs/PVCs preserved from snapshot
+==> Skipping pod scaling (PVs preserved from snapshot)
+    Hostname matches snapshot - pods exist in etcd and will restart naturally
+    k3s will recreate containers for existing pod definitions
+
+==> Skipping kubectl apply (resources exist from snapshot)
+==> Pod scale-to-0 SKIPPED - preserving running pods from snapshot
+    Checking for StatefulSets that need to be scaled up...
+
+==> Ordering harbor service startup (preventing crash loops)...
+deployment.apps/harbor-core scaled
+deployment.apps/harbor-jobservice scaled
+    ✓ Harbor dependent services scaled to 0
+    ✓ StatefulSets already scaling (started early)
+==> Waiting for harbor databases (database + redis)...
+5faafa6ab6172d571a2ae5af46323853b9fb4997fc13948c9a71022aee353417
+1a107b75d6a8751b1a938f09a026e1717b287b63b03181c0d3c071ab3b669177
+31d662e7e4265aa85d2541880a5900701b2422f5c0166c83357524e71b137daf
+553fbd4ec00a2a08ba6d649df1ca790ac58bc783f0406af053ebdea434740faf
+24e7663b055d0172a38f1143d457f33d09e7c522b18431b63f7c8d92c744c8f2
+7500374d87cd93ddcf44184bb4b69786cb33c5128a410f7f5736b47fb30e2536
+3690e2a516de364dceb288dbc91305abd375194af148cc6521f343724f892f36
+ead6bcdb31b3e5f4cbd4b427dfd818a9cfd387900e9fcfedd5d65f7ccec77c4b
+c0abab25f732bd739aa9386aa63b6f4256e466cf2e3d2dfbc48d96dd2877e5c7
+ee502d843ae012b8fe09d7c4664201dfb4525288742d6bdbbb104fdaee644c6e
+3317274de346ad5268f4cd4c2a851b04627d3f29d05a3b1a65adcf6563db1cb6
+83771028c632b00302abd96d8fbd21c11e5764d051fa96b1e8fab25f0ab5d153
+1f481385cdde798d08fa6703ec215e0e1d6a131773f67ee3cf73e9e9135bcf54
+ce26ff38bc65d1b17fecafe23d9a7d3ea7c1287288eb7e2053f47b2d77b427b5
+003d77e14fc92555451f74325e9a2207410e4d3b73d60edda6d3f745ca2494bf
+00b632cef4190e4b54fcbdb04f0ba6ba231f1a2e0e466891bfd7281d8ca09e3a
+a27574bac50813f6dde0b93d2bb2e157ded58aa020067857ba0694a5eb6cf3ab
+24690b3dbffc964210a7c7a3edbed419b52a44634fc5bdeb35b52c02b454d740
+5fbddb72cc228d267a24b0278eba823012bd61897e5497c371e87e5631d6b816
+b9ada2ef27e26ed0a1832928a9cbbdb44fef916cefe64db93de738b3b8615a58
+edb6d7bba90b70554e329c6df78f1b41bfdcfa30596fc3f7d88af5541b331554
+ee5af4ba285ddfc3cae7d96f60f500f7b00458dcbb67c39f3062ce4823dbd10f
+9fd9b49970e564e24222c2aa15fc220a1bf251a093a4cb690c9bef7f70ea720a
+4e4f02a52a89e037f35cde9ae41664d727374689cd11102c3cc4e3637353ed26
+bd91497d63a776714208614ee8b821daebe456c88e485044c078a6a1e524521c
+eb6963644e0230685a2bd7cfca76e494aa1c236396a8931b3827ddf7b85598ed
+f1e850e6c006f3326b0e308f07de847b6e25dde8b007fc49031bbc095508f52c
+d82fb3952fea6f22a20d1833724c9c8b8b1dda59e782bcd02ddb0f396933751c
+c2a50a56ad1b60a87a4d207e191749f3e734da2de837bbc5d1f08f1963218dba
+5d298b7a2f8732c7b9d90a9743ec1926e13ca582d61396db49b395207a1052be
+a1acc1896e9673c2060518a9a618dd1e3cba3960b1ad2f962225b3b811628bad
+ffb64be2f385b0d5dd4091a24ae56200e7668986d83be75f65c225bd32127e1f
+0775d7252969ef87804366d483ebae292f7aac2cd1ff4d9bf6f3c5de4ce9628e
+099cf47b9c62e9fcdb952f892598fe5c0544c911334b6eeaf323717a5f01c842
+9f2aa367edcc9e6ccc546188beab24924e8264657bbadbcc89e6037588de54e2
+84e068eb648b2ba06f78a79cadafea8bdbd96ac6b93a2174f2764933e35bef4b
+1122f06aa030792c24c48315fec19d6616fd549c7a9b4783d09c8492979be808
+78fefd759bb5a3c1ebdabf28a9435d55d3a3124f3bec38adcec868b7e2e96e7d
+eb05002827abe24fbda8644ca60a7b82531fd5b304b7a1b4c97dd59bc4e4ef4f
+ce35c44d04c42e9c17b631e9385f540ea8b0c5dfd7c55753b819bfb173ab3343
+550468f596b7f5a227fd44ec5f2c6c7fe1efff85a2f05f4b7f374120c41a244d
+ec477b616fa8beb5173ca9aa80714824010b33cf50f9d23cc35ecbd5e3603890
+43681b29a824623356b8ddef8747c8adfc4da60564d2651ff976f4e0e3dcff6f
+38128b487f0842b709cfce4cbd73d4a8dc58204f0d8064e26ad71e1c4c3c3710
+d983da2e03083bb4ef8eed7934a9e75fafe320e4ea03502e7fc1dced93d6442d
+c2d9baf6199376cb41148ac9b66c601597f6781879853b85a968c02ce1a5c852
+5fe0fa7241e2307b9b4d4830b1f32a73f3f24d22a0d766e14f42c9ef11c57b90
+47b441c645129bf5baf0f6bf1f507af57ba9f9ebd98f108799b824f4a005acd5
+9e89685d0beffba35e9355bb800c950a1591af91916f87a4977c424c68a4e464
+f41e3c50ff6c273646b486be13f724b0d4613eeffcd65c9e1f9fb3bf917535d4
+e8bdfb7f1479cf5bb32fef9926abbd065214b50231a90d2cfc0780317ff86584
+abff2d5d16e5a190a62baf3a4f60a317ce7add5c8261ebead93728030618a690
+    ✓ harbor-database and harbor-redis ready
+==> Starting harbor services (databases ready)...
+deployment.apps/harbor-core scaled
+deployment.apps/harbor-jobservice scaled
+    ✓ Harbor services scaled to 1
+
+    Status: 52 Running, 2 Initializing
+==> Checking Gitea runner status...
+    ✓ Gitea runner is not crashing, skipping early token fix
+
+==> Waiting for critical services (smart exit enabled)...
+
+    Progress: 52/58 Running | Init: 0 | Crashed: 3
+    Critical: PG=1 Redis=1 Mongo=1 RabbitMQ=1 Services=6/10 (0s)
+    ⚠ Pods with issues:
+      - bleater/bleater-authentication-service-9b79b56f9-2dmvb: 0/1
+      - bleater/bleater-bleat-service-6d65d89558-hbwdx: 0/1
+      - harbor/harbor-jobservice-547c789548-pgg9k: 0/1
+
+    ✓ CRITICAL services ready! (postgresql, redis, mongodb, rabbitmq + 8 
+microservices)
+    ✓ Fast-boot complete - remaining services will continue in background
+
+    ⚠ Warning: 1 pods are not Running after 300s timeout
+    Pods not in Running state:
+      - gitea/gitea-data-seeder-4b9n7: 0/1
+      - harbor/harbor-jobservice-547c789548-pgg9k: 0/1
+
+
+==> Verifying Gitea runner status...
+    Gitea runner status: Running
+    ✓ Gitea runner is healthy
+==> Fixing ArgoCD Application URL...
+    ✓ ArgoCD URL already correct
+==> Fixing Passstore Gitea credentials...
+    ✓ Passstore Gitea credentials already correct (user: root)
+
+==========================================
+✓ Fast-boot complete!
+==========================================
+Boot completed at: 2026-05-19 01:43:53
+Total boot time: 53 seconds
+
+Boot Diagnostics:
+  • Sentinel wait:     1s
+  • Snapshot loaded:   true
+  • RBAC reapplies:    0
+  • RBAC verified:     true
+  • PV recreation:     performed
+  • Pod scaling:       performed
+
+System Status:
+  • Pods: 57/58 Running
+  • Containers: 0/0 Ready
+
+Services by Namespace:
+  • argocd:               7 pods
+  • bleater:             17 pods
+  • gitea:                2 pods
+  • glitchtip:            3 pods
+  • harbor:               7 pods
+  • ingress-nginx:        1 pods
+  • istio-system:         1 pods
+  • keda:                 3 pods
+  • keycloak:             2 pods
+  • kube-system:          5 pods
+  • maddy:                1 pods
+  • mattermost:           1 pods
+  • monitoring:           6 pods
+  • observability:        1 pods
+  • passstore:            1 pods
+
+Databases: Using preserved data from snapshot (no initialization needed)
+
+⚠ Pods not in Running state:
+  • gitea/gitea-data-seeder-4b9n7: 0/1
+  • harbor/harbor-jobservice-547c789548-pgg9k: 0/1
+
+Access URLs:
+  • ArgoCD:    http://argocd.devops.local
+  • Harbor:    http://harbor.devops.local
+  • Gitea:     http://gitea.devops.local
+  • Grafana:   http://grafana.devops.local
+  • Bleater:   http://bleater.devops.local
+  • Keycloak:  http://keycloak.devops.local
+  • GlitchTip: http://glitchtip.devops.local
+
+==> Executing command: sh -c python3 /mcp_server/apex_arena/server.py
+INFO:     Started server process [21180]
+INFO:     Waiting for application startup.
+[05/19/26 01:43:55] INFO     StreamableHTTP       streamable_http_manager.py:116
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+[05/19/26 01:44:00] INFO     Created new          streamable_http_manager.py:240
+                             transport with                                     
+                             session ID:                                        
+                             a5e23167421c4cb3a7f7                               
+                             6ae8604dbeb2                                       
+INFO:     172.17.0.1:35760 - "GET /mcp HTTP/1.1" 406 Not Acceptable
+============================================================
+
+Running with 1800s default timeout, 5400s for solution.sh...
+🔧 Running setup.sh...
+Waiting for k3s to be ready...
+k3s is ready!
+Waiting for kube-apiserver...
+>>> Importing air-gapped workload images (prefetch tars)...
+  ctr import (batch): 11 tars
+docker.io/library/python:3.11 alpine            saved   
+application/vnd.docker.distribution.manifest.v2+json 
+sha256:86fdc27b361a1a39503875d12b7673e5bc4ff40c0f426cfcea432e042f321092
+Importing       elapsed: 1.8 s  total:   0.0 B  (0.0 B/s)       
+docker.io/gitea/act_runner:latest                                               
+application/vnd.oci.image.index.v1+json                   
+sha256:8477d5b61b655caad4449888bae39f1f34bebd27db56cb15a62dccb3dcf3a944 17.8 MiB
+linux/amd64,linux/arm64                                                         
+io.cri-containerd.image=managed                                 
+docker.io/gitea/act_runner@sha256:8477d5b61b655caad4449888bae39f1f34bebd27db56cb
+15a62dccb3dcf3a944                            
+application/vnd.oci.image.index.v1+json                   
+sha256:8477d5b61b655caad4449888bae39f1f34bebd27db56cb15a62dccb3dcf3a944 17.8 MiB
+linux/amd64,linux/arm64                                                         
+io.cri-containerd.image=managed                                 
+docker.io/gitea/gitea:1.25.4                                                    
+application/vnd.oci.image.index.v1+json                   
+sha256:17d18218be2dad1f8ed402a4f906989505c90ab8b66ee9befcecfb5d470133e7 72.0 MiB
+linux/amd64,linux/arm64,linux/riscv64                                           
+io.cri-containerd.image=managed                                 
+docker.io/gitea/gitea@sha256:17d18218be2dad1f8ed402a4f906989505c90ab8b66ee9befce
+cfb5d470133e7                                 
+application/vnd.oci.image.index.v1+json                   
+sha256:17d18218be2dad1f8ed402a4f906989505c90ab8b66ee9befcecfb5d470133e7 72.0 MiB
+linux/amd64,linux/arm64,linux/riscv64                                           
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-core:v2.14.1                                          
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:9c16d47ff207e7c83ba4b411eb02f6d919948118d8824b0d359711edeca55823 62.4 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-core@sha256:9c16d47ff207e7c83ba4b411eb02f6d919948118d8
+824b0d359711edeca55823                        
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:9c16d47ff207e7c83ba4b411eb02f6d919948118d8824b0d359711edeca55823 62.4 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-db:v2.14.1                                            
+application/vnd.oci.image.manifest.v1+json                
+sha256:2850ec4d73ba3836d76e799dc3b25c078a1500cdc4d2c96485f09ce5664afac0 249.5 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-db@sha256:7ffdd1b51388fbd445735857514bf4155e4dc717ef86
+f04f840231e94b3d38da                          
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:7ffdd1b51388fbd445735857514bf4155e4dc717ef86f04f840231e94b3d38da 103.0 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-jobservice:v2.14.1                                    
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:7805addd56a150dcd9dcbaf5c27218e1fb029bad50e0ba3e570994acc4b3d803 71.2 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-jobservice@sha256:7805addd56a150dcd9dcbaf5c27218e1fb02
+9bad50e0ba3e570994acc4b3d803                  
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:7805addd56a150dcd9dcbaf5c27218e1fb029bad50e0ba3e570994acc4b3d803 71.2 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-portal:v2.14.1                                        
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:deebd48edd53f349a568da577949997d7c6b01749a493ad61d8beeeb148d6dd2 54.1 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-portal@sha256:deebd48edd53f349a568da577949997d7c6b0174
+9a493ad61d8beeeb148d6dd2                      
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:deebd48edd53f349a568da577949997d7c6b01749a493ad61d8beeeb148d6dd2 54.1 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-registryctl:v2.14.1                                   
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:b9645ccc017dd694a3c8f34c39556e74e7cfe371e3abd9f1a7bc0f32401e354f 66.0 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/harbor-registryctl@sha256:b9645ccc017dd694a3c8f34c39556e74e7c
+fe371e3abd9f1a7bc0f32401e354f                 
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:b9645ccc017dd694a3c8f34c39556e74e7cfe371e3abd9f1a7bc0f32401e354f 66.0 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/redis-photon:v2.14.1                                         
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:0db9e53df14befe843f64c7cfd564fd5ffd063df25357c3e467dc891d465eb49 61.0 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/redis-photon@sha256:0db9e53df14befe843f64c7cfd564fd5ffd063df2
+5357c3e467dc891d465eb49                       
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:0db9e53df14befe843f64c7cfd564fd5ffd063df25357c3e467dc891d465eb49 61.0 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/registry-photon:v2.14.1                                      
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:986c9ad18ff754269fac3c388cb5dacc2e886b816439c8e8bf11cd92e76b6cdb 32.0 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/registry-photon@sha256:986c9ad18ff754269fac3c388cb5dacc2e886b
+816439c8e8bf11cd92e76b6cdb                    
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:986c9ad18ff754269fac3c388cb5dacc2e886b816439c8e8bf11cd92e76b6cdb 32.0 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/trivy-adapter-photon:v2.14.1                                 
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:13dddb2adef7e28530e04e5659c49f550e5463e5f2536378ffd9207f7b23aac4 123.8 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/goharbor/trivy-adapter-photon@sha256:13dddb2adef7e28530e04e5659c49f550
+e5463e5f2536378ffd9207f7b23aac4               
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:13dddb2adef7e28530e04e5659c49f550e5463e5f2536378ffd9207f7b23aac4 123.8 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/library/busybox:1.36                                                  
+application/vnd.oci.image.index.v1+json                   
+sha256:b9598f8c98e24d0ad42c1742c32516772c3aa2151011ebaf639089bd18c605b8 2.1 MiB 
+linux/386,linux/amd64,linux/arm/v5,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linu
+x/ppc64le,linux/riscv64,linux/s390x io.cri-containerd.image=managed             
+docker.io/library/busybox@sha256:b9598f8c98e24d0ad42c1742c32516772c3aa2151011eba
+f639089bd18c605b8                             
+application/vnd.oci.image.index.v1+json                   
+sha256:b9598f8c98e24d0ad42c1742c32516772c3aa2151011ebaf639089bd18c605b8 2.1 MiB 
+linux/386,linux/amd64,linux/arm/v5,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linu
+x/ppc64le,linux/riscv64,linux/s390x io.cri-containerd.image=managed             
+docker.io/library/python:3.11-alpine                                            
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:86fdc27b361a1a39503875d12b7673e5bc4ff40c0f426cfcea432e042f321092 54.4 MiB
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+docker.io/library/python:3.11-slim                                              
+application/vnd.oci.image.manifest.v1+json                
+sha256:2566b87eca78df697ba0589f90cec671fc24fa41ffa053c7370c3b18129c6670 119.6 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/library/python:3.12-slim                                              
+application/vnd.oci.image.manifest.v1+json                
+sha256:549c69adaceadd0072e075bcc631e3806adf035a623d046b3370c8b691006451 114.1 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/library/python:3.13-slim                                              
+application/vnd.oci.image.manifest.v1+json                
+sha256:71fc082d562a0633b476493dd0d5f249431e7bbfd203274df4889010a5706ca5 112.7 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/library/python:3.14-slim                                              
+application/vnd.oci.image.manifest.v1+json                
+sha256:291759e6e07c11e8a3785c97df72e62ca06d5e693d260ac164b99898f3ae3d69 114.0 
+MiB linux/amd64                                                                 
+io.cri-containerd.image=managed                                 
+docker.io/library/redis:7-alpine                                                
+application/vnd.oci.image.index.v1+json                   
+sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf 16.5 MiB
+linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,lin
+ux/riscv64,linux/s390x              io.cri-containerd.image=managed             
+docker.io/library/redis@sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea6
+1b62fb0e8f1bfcf                               
+application/vnd.oci.image.index.v1+json                   
+sha256:02f2cc4882f8bf87c79a220ac958f58c700bdec0dfb9b9ea61b62fb0e8f1bfcf 16.5 MiB
+linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8,linux/ppc64le,lin
+ux/riscv64,linux/s390x              io.cri-containerd.image=managed             
+docker.io/oliver006/redis_exporter:v1.58.0-alpine                               
+application/vnd.docker.distribution.manifest.v2+json      
+sha256:f8b9ce3393afb619696f43e000c93369258109b0ea82a37ba4d29d000c277f2f 6.9 MiB 
+linux/amd64                                                                     
+io.cri-containerd.image=managed                                 
+>>> Creating namespaces...
+namespace/gitea configured
+namespace/harbor configured
+namespace/argocd configured
+namespace/bleater configured
+namespace/bleater-system created
+namespace/bleater-platform-system created
+>>> Deploying Harbor stack (minimal: db + redis + registry + registryctl + 
+core)...
+secret/harbor-db-credentials created
+deployment.apps/harbor-db created
+service/harbor-db created
+deployment.apps/harbor-redis created
+service/harbor-redis configured
+  waiting for harbor-db + harbor-redis...
+Error: harbor-db not available
+IPs:
+  IP:           10.42.0.63
+Controlled By:  ReplicaSet/harbor-db-854b4d58bb
+Containers:
+  db:
+    Container ID:   
+    Image:          docker.io/goharbor/harbor-db:v2.10.0
+    Image ID:       
+    Port:           5432/TCP (postgres)
+    Host Port:      0/TCP (postgres)
+    State:          Waiting
+      Reason:       ErrImageNeverPull
+    Ready:          False
+    Restart Count:  0
+    Readiness:      exec  delay=10s timeout=5s period=5s #success=1 #failure=3
+    Environment Variables from:
+      harbor-db-credentials  Secret  Optional: false
+    Environment:
+      PGDATA:  /var/lib/postgresql/data/pgdata
+    Mounts:
+      /var/lib/postgresql/data from data (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-9tpx9 
+(ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  data:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-9tpx9:
+    Type:                    Projected (a volume that contains injected data 
+from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists 
+for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists 
+for 300s
+Events:
+  Type     Reason             Age                  From               Message
+  ----     ------             ----                 ----               -------
+  Normal   Scheduled          5m                   default-scheduler  
+Successfully assigned harbor/harbor-db-854b4d58bb-smhxl to nebula
+  Warning  Failed             2m56s (x12 over 5m)  kubelet            Error: 
+ErrImageNeverPull
+  Warning  ErrImageNeverPull  2m42s (x13 over 5m)  kubelet            Container 
+image "docker.io/goharbor/harbor-db:v2.10.0" is not present with pull policy of 
+Never
+
+❌ Running setup.sh failed:
+stderr: Warning: resource services/harbor-redis is missing the 
+kubectl.kubernetes.io/last-applied-configuration annotation which is required by
+kubectl apply. kubectl apply should only be used on resources created 
+declaratively by either kubectl create --save-config or kubectl apply. The 
+missing annotation will be patched automatically.
+error: timed out waiting for the condition on deployments/harbor-db
+Error from server (BadRequest): container "db" in pod 
+"harbor-db-854b4d58bb-smhxl" is waiting to start: ErrImageNeverPull
+
+
+Cleaning up container 
+apex_test_8cb00bbd-1b65-4ed3-b2de-f05be12835f8_1779154980...
+Cleaned up container apex_test_8cb00bbd-1b65-4ed3-b2de-f05be12835f8_1779154980

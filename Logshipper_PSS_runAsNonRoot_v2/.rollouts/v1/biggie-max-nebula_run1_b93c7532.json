@@ -1,0 +1,13 @@
+{
+  "id": "b93c7532-62f2-4e9e-8c36-d943badec605",
+  "evaluation_id": "a553a852-3ae3-4d70-84bb-fae64fedf5eb",
+  "run_number": 1,
+  "model": "biggie-max-nebula",
+  "agent_type": "meteor",
+  "score": null,
+  "success": false,
+  "task_version": 1,
+  "grade_result": null,
+  "created_at": "2026-05-06T11:51:58.416Z",
+  "completed_at": null
+}

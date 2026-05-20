@@ -1,0 +1,9 @@
+{
+  "build_id": "val-83110524-1779194920982",
+  "type": "standard",
+  "status": "passed",
+  "score": 1,
+  "passed": true,
+  "feedback": "[PASS] img_tag: all 4 Deployments carry image-tag=v2026.05.17-cccc3333\n[PASS] audit_app_auth: annotation bleater.dev/auth-handover == handover-auth-Q2\n[PASS] audit_app_bleat: label bleater.dev/bleat-cycle == handover-bleat-rev3\n[PASS] audit_app_timeline: annotation bleater.dev/timeline-handover == \nhandover-tl-cyc7\n[PASS] audit_app_fanout: label bleater.dev/fanout-cycle == handover-fanout-cyc7\n[PASS] audit_rbac_cm: annotation bleater.dev/rbac-handover == handover-rbac-rev3\n[PASS] audit_argocd_ns: label bleater.dev/argocd-cycle == handover-ns-Q2\n[PASS] audit_dep_auth: annotation bleater.dev/dep-handover == \ndep-auth-rev3-stamp\n[PASS] audit_dep_bleat: label bleater.dev/dep-cycle == dep-bleat-cyc7-stamp\n[PASS] audit_dep_timeline: annotation bleater.dev/dep-handover == \ndep-tl-cyc7-stamp\n[PASS] audit_dep_fanout: label bleater.dev/dep-cycle == dep-fanout-rev3-stamp\n[PASS] audit_apps_ns: label bleater.dev/ns-cycle == ns-apps-cyc7-stamp\n[PASS] audit_fanout_ns: annotation bleater.dev/ns-handover == ns-fanout-Q2-stamp",
+  "updated_at": "2026-05-19T12:49:01.384Z"
+}

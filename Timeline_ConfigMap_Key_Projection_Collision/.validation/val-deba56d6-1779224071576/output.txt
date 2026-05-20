@@ -1,0 +1,599 @@
+Warning: 'horizon test-solution' is deprecated. Use 'horizon tasks validate -m 
+local' instead.
+
+inotify limits configured (max_user_watches=524288, max_user_instances=1024)
+
+Testing Solution for Task: deba56d6-e98d-458e-a736-3f9dfc1eff2c
+Task directory: /tmp/workdir/tasks/deba56d6-e98d-458e-a736-3f9dfc1eff2c
+
+⚠️  solution.sh is not executable, fixing...
+📦 Step 1: Building task container...
+Building task-specific Docker image for deba56d6-e98d-458e-a736-3f9dfc1eff2c...
+Configuring Docker Hub pull-through cache...
+Error building task Docker image: #0 building with "default" instance using 
+docker driver
+
+#1  load build definition from .horizon-Dockerfile
+#1 transferring dockerfile: 1.83kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 
+docker-image://docker.io/docker/dockerfile:1@sha256:2780b5c3bab67f1f76c781860de4
+69442999ed1a0d7992a5efdf2cffc0e3d769
+#3 resolve 
+docker.io/docker/dockerfile:1@sha256:2780b5c3bab67f1f76c781860de469442999ed1a0d7
+992a5efdf2cffc0e3d769 0.0s done
+#3 sha256:bcb5d2ab7af67a669c932851c8bb8a26895dda6258900edfd7429d57bfd3592f 
+8.39MB / 14.11MB 0.2s
+#3 sha256:bcb5d2ab7af67a669c932851c8bb8a26895dda6258900edfd7429d57bfd3592f 
+14.11MB / 14.11MB 0.2s done
+#3 extracting 
+sha256:bcb5d2ab7af67a669c932851c8bb8a26895dda6258900edfd7429d57bfd3592f 0.1s 
+done
+#3 DONE 0.4s
+
+#4  load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 0.3s
+
+#5  load metadata for 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0
+#5 ...
+
+#6  bespokelabs/nebula-devops-registry/nebula-devops:pull token for 
+us-central1-docker.pkg.dev
+#6 DONE 0.0s
+
+#5  load metadata for 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0
+#5 DONE 1.9s
+
+#7  load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8  load build context
+#8 transferring context: 3.06kB done
+#8 DONE 0.0s
+
+#9  FROM 
+docker.io/library/debian:bookworm-slim@sha256:67b30a61dc87758f0caf819646104f29ec
+bda97d920aaf5edc834128ac8493d3
+#9 resolve 
+docker.io/library/debian:bookworm-slim@sha256:67b30a61dc87758f0caf819646104f29ec
+bda97d920aaf5edc834128ac8493d3 0.0s done
+#9 sha256:9b02e9fcb40102eae20d9d1fc7594b44328f4a3eb9b8a3bdb7db283d10840a30 
+7.34MB / 28.24MB 0.2s
+#9 sha256:9b02e9fcb40102eae20d9d1fc7594b44328f4a3eb9b8a3bdb7db283d10840a30 
+28.24MB / 28.24MB 0.3s done
+#9 extracting 
+sha256:9b02e9fcb40102eae20d9d1fc7594b44328f4a3eb9b8a3bdb7db283d10840a30
+#9 ...
+
+#10  FROM 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0@sha256:b10e3f7aa4236a6a83ef8bca858ac7855e43293e543fc9d028608f27847cc73e
+#10 resolve 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0@sha256:b10e3f7aa4236a6a83ef8bca858ac7855e43293e543fc9d028608f27847cc73e 0.0s 
+done
+#10 DONE 1.1s
+
+#10  FROM 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0@sha256:b10e3f7aa4236a6a83ef8bca858ac7855e43293e543fc9d028608f27847cc73e
+#10 sha256:2c1ce468d9f3d941396801f6e3afc8921466650dd05430fe644cd3537713d27f 0B /
+16B 0.2s
+#10 ...
+
+#9  FROM 
+docker.io/library/debian:bookworm-slim@sha256:67b30a61dc87758f0caf819646104f29ec
+bda97d920aaf5edc834128ac8493d3
+#9 extracting 
+sha256:9b02e9fcb40102eae20d9d1fc7594b44328f4a3eb9b8a3bdb7db283d10840a30 1.0s 
+done
+#9 DONE 1.4s
+
+#10  FROM 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0@sha256:b10e3f7aa4236a6a83ef8bca858ac7855e43293e543fc9d028608f27847cc73e
+#10 sha256:f65dc9bd0902fcc6b8598c4a4fb44e22c20820d360ab2395188bfc07f9fe60f6 448B
+/ 448B 0.2s
+#10 sha256:fc4e7150036688ac487ffa6497c06fbfd1d3b1356c942e072acaf1c3e7c52275 
+21.27kB / 21.27kB 0.2s
+#10 sha256:e5ad9cf211413d38a6ffc373b83c78f6025134f644fee53d6b6772bc84f8c99f 
+5.24MB / 7.44MB 0.2s
+#10 sha256:2c1ce468d9f3d941396801f6e3afc8921466650dd05430fe644cd3537713d27f 16B 
+/ 16B 0.3s done
+#10 sha256:f65dc9bd0902fcc6b8598c4a4fb44e22c20820d360ab2395188bfc07f9fe60f6 448B
+/ 448B 0.3s done
+#10 sha256:fc4e7150036688ac487ffa6497c06fbfd1d3b1356c942e072acaf1c3e7c52275 
+21.27kB / 21.27kB 0.3s done
+#10 sha256:e5ad9cf211413d38a6ffc373b83c78f6025134f644fee53d6b6772bc84f8c99f 
+7.44MB / 7.44MB 0.3s done
+#10 sha256:5cabf3fbb5eac4ff3f8b4477946671a47b29ef2ed3fbbd2855856fd34e24a0d9 
+7.91kB / 7.91kB 0.1s done
+#10 sha256:c0515e7834fae890cf92328b9f42923ac797e13dd5365f3abd82e65cb2d4ca68 
+8.69kB / 8.69kB 0.1s done
+#10 sha256:c14549b36b24fee6bbe0b59d6d4f3e69daa6b2217b14b8b785b709640241a620 
+53.28kB / 53.28kB 0.1s done
+#10 sha256:242ae3065e33d3238202ea976656c8a99253b02672c77c8a9c06c0ab3482cb26 769B
+/ 769B 0.1s done
+#10 sha256:d95a6a3c0b87e99b602bd4d8fa9c325fe31711a1c8035acb8e4d7cfc24160bb8 
+1.10kB / 1.10kB 0.1s done
+#10 sha256:f5d26ba98167f5156eef9193280942a5090405c460cf57820fb68766ecc63dec 
+1.63kB / 1.63kB 0.1s done
+#10 sha256:9df50269617b5f9ffcbf9cb2be67881cbd6f555c53fffdff42f1fd795abaf138 
+1.33kB / 1.33kB 0.1s done
+#10 sha256:21c599a0637d8ec981b2368046051dbe3d27a19b98f4e0a7527dcc778ac37842 
+1.67kB / 1.67kB 0.1s done
+#10 sha256:c2cc47d3870d96ee3f67181521fe720496b006f3c7e9bcd40e083a99cf37e7f2 
+1.33kB / 1.33kB 0.1s done
+#10 sha256:8d1d91b7c09547e7b20124e992adec6200d783c7886bfbba7af10a04e9aecd33 369B
+/ 369B 0.1s done
+#10 sha256:4bea2da202fe17d4cfeffa68cd729b40558332ff238ef8e8ec8f0e380166e503 559B
+/ 559B 0.1s done
+#10 sha256:87c8e82a18514245594ddc3b14585502df8a20c4870149ae8e034ef54514099e 558B
+/ 558B 0.1s done
+#10 sha256:3cdcabf117003b83cc7ea484ec8401f2e1f24df16de334564ba4e973e797868f 
+39.14kB / 39.14kB 0.1s done
+#10 sha256:25eed668ecccd331d940de36161fedd8b00f1536f33d743f2939937f9816441d 382B
+/ 382B 0.1s done
+#10 sha256:4273e2ad3b9b5dc6e5809908569a69015e638362f160178979a9c9b2a3efdc55 
+5.71kB / 5.71kB 0.1s done
+#10 sha256:45f32317b2dd702dd639efe498233807f19e9941c9e4ddede86c4ec1339bbc8a 
+2.78MB / 2.78MB 0.1s done
+#10 sha256:2c3d43ccbbfec7d957a664f50e454a21c73438817e34fdc380915e62afadc513 
+3.46kB / 3.46kB 0.1s done
+#10 sha256:dbed442f87a5a76179326e8a38d546f1df717065cc1772ea77a1fd845ee7389a 220B
+/ 220B 0.1s done
+#10 sha256:6cebb41f5107e1ab86a528f53e505e902e87b64a2563deff9b1e82094d745276 825B
+/ 825B 0.1s done
+#10 sha256:4a8827d30ace80fa3b42908a4f41762b2609881b88457cf67b5542f73a459770 
+40.42kB / 40.42kB 0.1s done
+#10 sha256:f393a1c4ce70848e647f23126ec7e6dfcd906d2c488b080d4aca4cec7710f9d0 
+76.18kB / 76.18kB 0.1s done
+#10 sha256:5e2b932bf4e46a5ad2fe1400665246480ccea5956e109d4abfdcc463bcadca7b 150B
+/ 150B 0.1s done
+#10 sha256:e72b49ffa0d5edff29227ad633b891b232fce2d7ec118d17f9d31f31f059f7a2 184B
+/ 184B 0.1s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+4.19MB / 463.98MB 0.2s
+#10 sha256:e78698e4a95a140c57086d05b10b107180579d5b746784963217cc5e02f15fbf 
+6.02kB / 6.02kB 0.1s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+37.73MB / 463.98MB 0.3s
+#10 sha256:e2f574e028ae838ffe7134f191a952fdff20d0c06000cd727926a1fa81816545 140B
+/ 140B 0.1s done
+#10 sha256:63757af3dd67a4beabd10d17f16daea7f821464046cbb237fc77a7c8d143db66 0B /
+142B 0.2s
+#10 sha256:63757af3dd67a4beabd10d17f16daea7f821464046cbb237fc77a7c8d143db66 142B
+/ 142B 0.2s done
+#10 sha256:804561c059b2fd5df30c9d58b7aefaa8d3bbbea0a2120c2bce1e776cc8b3b1d5 
+3.95kB / 3.95kB 0.1s done
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+6.29MB / 10.75GB 0.2s
+#10 sha256:856aeb88c69a389d583afd8e0aa55fe5b61adb8fdba8ddba9e890a30a1bb9062 
+249.17kB / 249.17kB 0.1s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+71.30MB / 463.98MB 0.5s
+#10 sha256:5f13c07909ed0e0e8fcc483c7d353cf93e1bd991b9d611826e5f24db132773e6 
+2.09MB / 2.09MB 0.1s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+102.76MB / 463.98MB 0.6s
+#10 sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 
+2.10MB / 117.03MB 0.2s
+#10 sha256:9bba1fff64557eb164e365048fc1cacb5930f0bd0b56cf8b6162d9530adc3b5e 
+6.29MB / 31.12MB 0.2s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+132.12MB / 463.98MB 0.8s
+#10 sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 
+22.02MB / 117.03MB 0.3s
+#10 sha256:9bba1fff64557eb164e365048fc1cacb5930f0bd0b56cf8b6162d9530adc3b5e 
+31.12MB / 31.12MB 0.3s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+164.63MB / 463.98MB 0.9s
+#10 sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 
+54.53MB / 117.03MB 0.5s
+#10 sha256:cec921504b2f05e914b318cce45106de18bf66805743cf6ead4f8a1f9394ee07 
+10.49MB / 16.73MB 0.2s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+193.99MB / 463.98MB 1.1s
+#10 sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 
+74.45MB / 117.03MB 0.6s
+#10 sha256:cec921504b2f05e914b318cce45106de18bf66805743cf6ead4f8a1f9394ee07 
+16.73MB / 16.73MB 0.2s done
+#10 sha256:c9193bc8b05a206d686c627bdc2b2f74a63d1dddfa0f423734e40083ca094e9e 162B
+/ 162B 0.1s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+227.54MB / 463.98MB 1.2s
+#10 sha256:31ffb532f4c7f96c64339c668d59321958a56c16c47426554035af294dc4d848 
+5.24MB / 67.23MB 0.2s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+255.85MB / 463.98MB 1.4s
+#10 sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 
+106.95MB / 117.03MB 0.9s
+#10 sha256:31ffb532f4c7f96c64339c668d59321958a56c16c47426554035af294dc4d848 
+29.36MB / 67.23MB 0.3s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+287.31MB / 463.98MB 1.5s
+#10 sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 
+117.03MB / 117.03MB 1.1s
+#10 sha256:31ffb532f4c7f96c64339c668d59321958a56c16c47426554035af294dc4d848 
+61.87MB / 67.23MB 0.5s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+322.96MB / 463.98MB 1.7s
+#10 sha256:31ffb532f4c7f96c64339c668d59321958a56c16c47426554035af294dc4d848 
+67.23MB / 67.23MB 0.6s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+373.29MB / 463.98MB 2.0s
+#10 sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 
+117.03MB / 117.03MB 1.4s done
+#10 sha256:31ffb532f4c7f96c64339c668d59321958a56c16c47426554035af294dc4d848 
+67.23MB / 67.23MB 0.8s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+407.87MB / 463.98MB 2.1s
+#10 sha256:690c1c0a1e179e8d2a8ec9bcfb7e63ddede5a8d0ee44190f87a7c23a2f32356c 
+1.20MB / 1.20MB 0.1s done
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+3.15MB / 189.79MB 0.2s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+440.40MB / 463.98MB 2.3s
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+27.77MB / 189.79MB 0.3s
+#10 sha256:fc134dae5f27c5624e34f7834ba8b8f40798d366c6bf940a19db15583011ef5f 
+5.02MB / 5.02MB 0.1s done
+#10 sha256:a65aab5270b93ae0b4311068c864518fb253652d2297472828e6630401c1ed21 
+1.81kB / 1.81kB 0.1s done
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+463.98MB / 463.98MB 2.4s
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+59.77MB / 189.79MB 0.5s
+#10 sha256:aeba898fdb133322f2a0815cdb428844590879718bc90ec1f64e7cf4ff37cfb5 
+5.24MB / 35.14MB 0.2s
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+83.89MB / 189.79MB 0.6s
+#10 sha256:aeba898fdb133322f2a0815cdb428844590879718bc90ec1f64e7cf4ff37cfb5 
+35.14MB / 35.14MB 0.3s
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+119.54MB / 189.79MB 0.9s
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+140.51MB / 189.79MB 1.1s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+560.20MB / 10.75GB 3.0s
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+157.29MB / 189.79MB 1.2s
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+186.81MB / 189.79MB 1.4s
+#10 sha256:aeba898fdb133322f2a0815cdb428844590879718bc90ec1f64e7cf4ff37cfb5 
+35.14MB / 35.14MB 0.7s done
+#10 sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 0B /
+126.74MB 0.2s
+#10 sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 
+26.21MB / 126.74MB 0.3s
+#10 sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 
+53.19MB / 126.74MB 0.5s
+#10 sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 
+82.13MB / 126.74MB 0.6s
+#10 sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 
+111.15MB / 126.74MB 0.8s
+#10 sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 
+126.74MB / 126.74MB 0.9s
+#10 sha256:13be4693fd1cc5be7cd4ca7a2453109bf90b9c142074cc57e0062e539f8d8b14 
+463.98MB / 463.98MB 4.7s done
+#10 sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 
+189.79MB / 189.79MB 2.9s done
+#10 sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 
+126.74MB / 126.74MB 1.4s done
+#10 extracting 
+sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+1.12GB / 10.75GB 5.6s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+1.69GB / 10.75GB 7.8s
+#10 ...
+
+#11  RUN apt-get update     && apt-get install -y --no-install-recommends skopeo
+ca-certificates python3     && rm -rf /var/lib/apt/lists/*
+#11 ...
+
+#10  FROM 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0@sha256:b10e3f7aa4236a6a83ef8bca858ac7855e43293e543fc9d028608f27847cc73e
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+2.24GB / 10.75GB 10.1s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+2.81GB / 10.75GB 12.3s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+3.36GB / 10.75GB 14.6s
+#10 extracting 
+sha256:fd65f512b9504b3eb80ad99d4687ea35cc2e77ab90eadc006178bad827e2d1dc 10.4s 
+done
+#10 extracting 
+sha256:aeba898fdb133322f2a0815cdb428844590879718bc90ec1f64e7cf4ff37cfb5
+#10 extracting 
+sha256:aeba898fdb133322f2a0815cdb428844590879718bc90ec1f64e7cf4ff37cfb5 0.9s 
+done
+#10 extracting 
+sha256:a65aab5270b93ae0b4311068c864518fb253652d2297472828e6630401c1ed21 0.0s 
+done
+#10 extracting 
+sha256:fc134dae5f27c5624e34f7834ba8b8f40798d366c6bf940a19db15583011ef5f
+#10 extracting 
+sha256:fc134dae5f27c5624e34f7834ba8b8f40798d366c6bf940a19db15583011ef5f 0.2s 
+done
+#10 extracting 
+sha256:690c1c0a1e179e8d2a8ec9bcfb7e63ddede5a8d0ee44190f87a7c23a2f32356c
+#10 extracting 
+sha256:690c1c0a1e179e8d2a8ec9bcfb7e63ddede5a8d0ee44190f87a7c23a2f32356c 0.5s 
+done
+#10 extracting 
+sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+3.91GB / 10.75GB 17.0s
+#10 extracting 
+sha256:615f3b592de8485ca61426bb688fc0702c6255f72e9be9b19f42df74c47bf984 1.8s 
+done
+#10 extracting 
+sha256:31ffb532f4c7f96c64339c668d59321958a56c16c47426554035af294dc4d848
+#10 extracting 
+sha256:31ffb532f4c7f96c64339c668d59321958a56c16c47426554035af294dc4d848 0.9s 
+done
+#10 extracting 
+sha256:c9193bc8b05a206d686c627bdc2b2f74a63d1dddfa0f423734e40083ca094e9e
+#10 extracting 
+sha256:c9193bc8b05a206d686c627bdc2b2f74a63d1dddfa0f423734e40083ca094e9e 0.5s 
+done
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+4.49GB / 10.75GB 20.0s
+#10 extracting 
+sha256:cec921504b2f05e914b318cce45106de18bf66805743cf6ead4f8a1f9394ee07
+#10 extracting 
+sha256:cec921504b2f05e914b318cce45106de18bf66805743cf6ead4f8a1f9394ee07 0.7s 
+done
+#10 extracting 
+sha256:9bba1fff64557eb164e365048fc1cacb5930f0bd0b56cf8b6162d9530adc3b5e
+#10 extracting 
+sha256:9bba1fff64557eb164e365048fc1cacb5930f0bd0b56cf8b6162d9530adc3b5e 1.0s 
+done
+#10 extracting 
+sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+5.05GB / 10.75GB 22.4s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+5.63GB / 10.75GB 24.6s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+6.20GB / 10.75GB 27.2s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+6.75GB / 10.75GB 29.7s
+#10 extracting 
+sha256:caa449535bcede1dbe3bdd222b652c2f2ea152b538bdfa57e67b4bbfb8ab4ee5 8.7s 
+done
+#10 extracting 
+sha256:5f13c07909ed0e0e8fcc483c7d353cf93e1bd991b9d611826e5f24db132773e6
+#10 ...
+
+#11  RUN apt-get update     && apt-get install -y --no-install-recommends skopeo
+ca-certificates python3     && rm -rf /var/lib/apt/lists/*
+#11 31.14 Ign:1 http://deb.debian.org/debian bookworm InRelease
+#11 31.14 Ign:2 http://deb.debian.org/debian bookworm-updates InRelease
+#11 31.15 Ign:3 http://deb.debian.org/debian-security bookworm-security 
+InRelease
+#11 32.14 Ign:1 http://deb.debian.org/debian bookworm InRelease
+#11 32.15 Ign:2 http://deb.debian.org/debian bookworm-updates InRelease
+#11 32.15 Ign:3 http://deb.debian.org/debian-security bookworm-security 
+InRelease
+#11 34.15 Ign:1 http://deb.debian.org/debian bookworm InRelease
+#11 34.15 Ign:2 http://deb.debian.org/debian bookworm-updates InRelease
+#11 34.15 Ign:3 http://deb.debian.org/debian-security bookworm-security 
+InRelease
+#11 ...
+
+#10  FROM 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0@sha256:b10e3f7aa4236a6a83ef8bca858ac7855e43293e543fc9d028608f27847cc73e
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+8.19GB / 10.75GB 36.3s
+#10 extracting 
+sha256:5f13c07909ed0e0e8fcc483c7d353cf93e1bd991b9d611826e5f24db132773e6 0.4s 
+done
+#10 extracting 
+sha256:856aeb88c69a389d583afd8e0aa55fe5b61adb8fdba8ddba9e890a30a1bb9062 1.0s 
+done
+#10 ...
+
+#11  RUN apt-get update     && apt-get install -y --no-install-recommends skopeo
+ca-certificates python3     && rm -rf /var/lib/apt/lists/*
+#11 38.15 Err:1 http://deb.debian.org/debian bookworm InRelease
+#11 38.15   Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42::644). - connect (101: Network is unreachable) Cannot initiate the 
+connection to deb.debian.org:80 (2a04:4e42:200::644). - connect (101: Network is
+unreachable) Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42:400::644). - connect (101: Network is unreachable) Cannot initiate 
+the connection to deb.debian.org:80 (2a04:4e42:600::644). - connect (101: 
+Network is unreachable) Could not connect to deb.debian.org:80 (151.101.2.132), 
+connection timed out Could not connect to deb.debian.org:80 (151.101.66.132), 
+connection timed out Could not connect to deb.debian.org:80 (151.101.130.132), 
+connection timed out Could not connect to deb.debian.org:80 (151.101.194.132), 
+connection timed out
+#11 38.15 Err:2 http://deb.debian.org/debian bookworm-updates InRelease
+#11 38.15   Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42:200::644). - connect (101: Network is unreachable) Cannot initiate 
+the connection to deb.debian.org:80 (2a04:4e42:400::644). - connect (101: 
+Network is unreachable) Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42::644). - connect (101: Network is unreachable) Cannot initiate the 
+connection to deb.debian.org:80 (2a04:4e42:600::644). - connect (101: Network is
+unreachable)
+#11 38.15 Err:3 http://deb.debian.org/debian-security bookworm-security 
+InRelease
+#11 38.15   Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42:200::644). - connect (101: Network is unreachable) Cannot initiate 
+the connection to deb.debian.org:80 (2a04:4e42:600::644). - connect (101: 
+Network is unreachable) Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42::644). - connect (101: Network is unreachable) Cannot initiate the 
+connection to deb.debian.org:80 (2a04:4e42:400::644). - connect (101: Network is
+unreachable)
+#11 38.16 Reading package lists...
+#11 38.17 W: Failed to fetch 
+http://deb.debian.org/debian/dists/bookworm/InRelease  Cannot initiate the 
+connection to deb.debian.org:80 (2a04:4e42::644). - connect (101: Network is 
+unreachable) Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42:200::644). - connect (101: Network is unreachable) Cannot initiate 
+the connection to deb.debian.org:80 (2a04:4e42:400::644). - connect (101: 
+Network is unreachable) Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42:600::644). - connect (101: Network is unreachable) Could not connect 
+to deb.debian.org:80 (151.101.2.132), connection timed out Could not connect to 
+deb.debian.org:80 (151.101.66.132), connection timed out Could not connect to 
+deb.debian.org:80 (151.101.130.132), connection timed out Could not connect to 
+deb.debian.org:80 (151.101.194.132), connection timed out
+#11 38.17 W: Failed to fetch 
+http://deb.debian.org/debian/dists/bookworm-updates/InRelease  Cannot initiate 
+the connection to deb.debian.org:80 (2a04:4e42:200::644). - connect (101: 
+Network is unreachable) Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42:400::644). - connect (101: Network is unreachable) Cannot initiate 
+the connection to deb.debian.org:80 (2a04:4e42::644). - connect (101: Network is
+unreachable) Cannot initiate the connection to deb.debian.org:80 
+(2a04:4e42:600::644). - connect (101: Network is unreachable)
+#11 38.17 W: Failed to fetch 
+http://deb.debian.org/debian-security/dists/bookworm-security/InRelease  Cannot 
+initiate the connection to deb.debian.org:80 (2a04:4e42:200::644). - connect 
+(101: Network is unreachable) Cannot initiate the connection to 
+deb.debian.org:80 (2a04:4e42:600::644). - connect (101: Network is unreachable) 
+Cannot initiate the connection to deb.debian.org:80 (2a04:4e42::644). - connect 
+(101: Network is unreachable) Cannot initiate the connection to 
+deb.debian.org:80 (2a04:4e42:400::644). - connect (101: Network is unreachable)
+#11 38.17 W: Some index files failed to download. They have been ignored, or old
+ones used instead.
+#11 38.33 Reading package lists...
+#11 38.34 Building dependency tree...
+#11 38.34 Reading state information...
+#11 38.34 Package ca-certificates is not available, but is referred to by 
+another package.
+#11 38.34 This may mean that the package is missing, has been obsoleted, or
+#11 38.34 is only available from another source
+#11 38.34 
+#11 38.34 E: Unable to locate package skopeo
+#11 38.34 E: Package 'ca-certificates' has no installation candidate
+#11 38.34 E: Unable to locate package python3
+#11 ...
+
+#10  FROM 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0@sha256:b10e3f7aa4236a6a83ef8bca858ac7855e43293e543fc9d028608f27847cc73e
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+9.73GB / 10.75GB 43.8s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+10.29GB / 10.75GB 46.4s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+10.75GB / 10.75GB 51.5s
+#10 sha256:2d00966cc63cdb5d01e4ac251b8c521ecafc156b24251aada75c09fe4eb04102 
+10.75GB / 10.75GB 52.7s done
+#10 DONE 55.0s
+
+#11  RUN apt-get update     && apt-get install -y --no-install-recommends skopeo
+ca-certificates python3     && rm -rf /var/lib/apt/lists/*
+#11 ERROR: process "/bin/sh -c apt-get update     && apt-get install -y 
+--no-install-recommends skopeo ca-certificates python3     && rm -rf 
+/var/lib/apt/lists/*" did not complete successfully: exit code: 100
+
+#12  RUN mkdir -p /opt/nebula-task-prefetch
+#12 CANCELED
+------
+ >  RUN apt-get update     && apt-get install -y --no-install-recommends skopeo 
+ca-certificates python3     && rm -rf /var/lib/apt/lists/*:
+
+38.34 Building dependency tree...
+38.34 Reading state information...
+38.34 Package ca-certificates is not available, but is referred to by another 
+package.
+38.34 This may mean that the package is missing, has been obsoleted, or
+38.34 is only available from another source
+38.34 
+38.34 E: Unable to locate package skopeo
+38.34 E: Package 'ca-certificates' has no installation candidate
+38.34 E: Unable to locate package python3
+------
+.horizon-Dockerfile:8
+--------------------
+   7 |     FROM debian:bookworm-slim AS prefetch
+   8 | >>> RUN apt-get update \
+   9 | >>>     && apt-get install -y --no-install-recommends skopeo 
+ca-certificates python3 \
+  10 | >>>     && rm -rf /var/lib/apt/lists/*
+  11 |     COPY prefetch_inject_repotag.py /prefetch_inject_repotag.py
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update     
+&& apt-get install -y --no-install-recommends skopeo ca-certificates python3    
+&& rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+
+❌ Container build failed: docker build failed for task 
+deba56d6-e98d-458e-a736-3f9dfc1eff2c:
+#0 building with "default" instance using docker driver
+
+#1  load build definition from .horizon-Dockerfile
+#1 transferring dockerfile: 1.83kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 
+docker-image://docker.io/docker/dockerfile:1@sha256:2780b5c3bab67f1f76c781860de4
+69442999ed1a0d7992a5efdf2cffc0e3d769
+#3 resolve 
+docker.io/docker/dockerfile:1@sha256:2780b5c3bab67f1f76c781860de469442999ed1a0d7
+992a5efdf2cffc0e3d769 0.0s done
+#3 sha256:bcb5d2ab7af67a669c932851c8bb8a26895dda6258900edfd7429d57bfd3592f 
+8.39MB / 14.11MB 0.2s
+#3 sha256:bcb5d2ab7af67a669c932851c8bb8a26895dda6258900edfd7429d57bfd3592f 
+14.11MB / 14.11MB 0.2s done
+#3 extracting 
+sha256:bcb5d2ab7af67a669c932851c8bb8a26895dda6258900edfd7429d57bfd3592f 0.1s 
+done
+#3 DONE 0.4s
+
+#4  load metadata for docker.io/library/debian:bookworm-slim
+#4 DONE 0.3s
+
+#5  load metadata for 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0
+#5 ...
+
+#6  bespokelabs/nebula-devops-registry/nebula-devops:pull token for 
+us-central1-docker.pkg.dev
+#6 DONE 0.0s
+
+#5  load metadata for 
+us-central1-docker.pkg.dev/bespokelabs/nebula-devops-registry/nebula-devops:1.1.
+0
+#5 DONE 1.9s
+
+#7  load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8  load build context
+#8 transferring context: 3.06kB done
+#8 DONE 0.0s
+
+#9  FROM 
+docker.io/library/debian:bookworm-slim@sha256:67b30a61dc87758f0caf819646104f29ec
+bda97d920aaf5edc834128ac8493d3
+#9 resolve 
+docker.io/library/debian:bookworm-slim@sha256:67b30a61dc87758f0caf819646104f29ec
+bda97d920aaf5edc834128ac8493d3 0.0s done
+#9 sha256:9b02e9fcb40102eae20d9d1fc7594b44328f4a3eb9b8a3bdb7db283d10840a30 
+7.34MB / 28.24MB 0.2s
+#9 sha256:9b02e9fcb40102eae20d9d1fc7594b44328f4a3eb9b8a3bdb7db283d10840a30 
+28.24MB / 28.24MB 0.3s done
+#9 extracting 
+sha256:9b02e9fcb40102eae20d9d1fc7594b44328f4a3eb9b8a3bdb7db283d10840a30
+#9 ...
+
+#10 [stage-1 1
+... 

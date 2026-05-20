@@ -1,0 +1,34 @@
+id: Logshipper_PSS_runAsNonRoot_v2
+prompt: |
+  The log-shipper in the observability namespace stopped working. All pods show CreateContainerConfigError and are not ready. Checking the pod details reveals:
+
+  container has runAsNonRoot and image will run as root
+
+  This started after the namespace was upgraded from baseline to restricted under Pod Security Standards.
+
+  The Deployment was updated with runAsNonRoot: true, but no runAsUser was set.
+  Since the container image (based on nginx:1.25-alpine) doesn't define a numeric USER,
+  Kubernetes can't verify it runs as non-root and blocks the pod.
+
+  Other services (Grafana, Prometheus, Loki) are unaffected. The issue is isolated to log-shipper due to the missing runAsUser.
+
+  Since the pod never starts, debugging must focus on Kubernetes events and configuration, not logs.
+
+  Your task:
+
+  * Use kubectl (non-interactive only)
+  * Review /home/ubuntu/wiki.md and the bleater-observability-runbook ConfigMap
+  * Identify and fix the security context issue
+  * Roll out the Deployment
+  * Complete the runbook's audit steps
+
+  Constraints:
+
+  * No interactive commands
+  * Air-gapped environment
+
+metadata:
+  category: platform-eng
+  difficulty: medium
+  horizon: 1d
+  type: troubleshooting

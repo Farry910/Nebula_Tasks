@@ -1,0 +1,39 @@
+id: Maddy_Relay_Graylisting_Regression
+prompt: |
+  [Context]
+  You are a platform engineer on Bleater (Kubernetes / k3s). Transactional mail
+  from **auth-service** goes through **Maddy** in the **`mail`** namespace before
+  reaching the lab sink (**MailHog**).
+
+  [TASK]
+  Password reset and verification mail are stuck: auth-service logs show SMTP
+  **451** deferrals from Maddy, and users wait **30+ minutes**. A recent change
+  intended to add **greylisting for inbound MX** accidentally applied the same
+  policy to the **internal relay / submission-style path** Bleater uses for
+  outbound transactional SMTP. The greylist **retry window** was also set to
+  **30 minutes** instead of a typical **5 minutes**.
+
+  Investigate from the workstation and cluster. Start with **`/home/ubuntu/wiki.md`**
+  and follow internal references (ConfigMaps, Deployments). Use **kubectl** to
+  inspect the **Maddy ConfigMap** and SMTP pipeline sections.
+
+  **Remediate** by updating the Maddy configuration so that:
+  - Greylist-style deferral (**451** / mis-scoped policy) is **removed** from the
+    **Bleater submission / internal relay** listener on **port 587**.
+  - Any documented greylist / retry policy for **inbound MX** remains scoped to
+    that path only, with a **5 minute** retry window (not 30 minutes).
+  - Internal relay traffic **delivers** to the in-cluster MailHog SMTP endpoint
+    (**`mailhog.mail.svc.cluster.local:1025`**).
+  - Apply the updated ConfigMap and **restart Maddy** so the new config is loaded.
+
+  **Verify** that an SMTP submission from the **auth-service** pod completes with
+  **250** and that MailHog receives the message within about **60 seconds**.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: easy
+  horizon: 0.5d

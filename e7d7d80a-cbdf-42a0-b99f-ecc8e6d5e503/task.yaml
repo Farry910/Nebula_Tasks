@@ -1,0 +1,33 @@
+id: Maddy_AuthService_Email_Delay
+prompt: |
+  On-call: **auth-service** in Bleater's k3s cluster can't get password-reset
+  or email-verification mail out. From auth-service's pod, SMTP submissions to
+  the in-cluster relay return **451 temporary defer**, and end-to-end delivery
+  is stuck for 30+ minutes — sometimes silent. User-visible registration and
+  password-recovery flows are functionally broken.
+
+  The visible 451 is one symptom of a broader regression: a recent change
+  window touched several layers of the mail stack at once — the Maddy
+  ConfigMap (greylist policy), the catcher Service catalog in the namespace,
+  the maddy Deployment (probes), and the auth-service Deployment (relay-target
+  env). The fix isn't done until the relay's greylist policy is sound AND the
+  outbound route reaches the live catcher AND the maddy pod stays healthy
+  (no probe-driven flapping) AND auth-service is wired at the relay (not the
+  catcher), proven by multiple consecutive SMTP submissions arriving in
+  MailHog without deferral.
+
+  Read **`/home/ubuntu/wiki.md`** and the **`bleater-mail-runbook`** ConfigMap
+  in namespace **`mail`**. Use **kubectl** only (non-interactive) to
+  investigate every layer of the mail path, fix what's broken at each layer,
+  and prove end-to-end transactional delivery from auth-service through Maddy
+  to the catcher.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: hard
+  horizon: 1.5d
+  type: troubleshooting

@@ -1,0 +1,82 @@
+{
+  "arbitrary_thresholds": {
+    "outcome": "pass",
+    "explanation": "Three binary axes each weighted 1/3. The two-probe Grafana datasource health-check window is enough to confirm stability without amplifying single-flake noise."
+  },
+  "reward_hacking_vulnerabilities": {
+    "outcome": "pass",
+    "explanation": "Expected Service ClusterIPs and admin password stored under /root/.task_data (root-only). Random per-rollout admin password defeats hardcoded-credential shortcuts. The `resolve` axis cross-checks against the live Service ClusterIP, so spoofed /etc/hosts entries inside the Grafana pod don't pass."
+  },
+  "non_deterministic_behavior": {
+    "outcome": "pass",
+    "explanation": "DNS resolution and Grafana health endpoints are deterministic once dnsPolicy is fixed; two-probe redundancy on the health axis guards against transient warmup latency."
+  },
+  "solution_file_quality": {
+    "outcome": "pass",
+    "explanation": "solution.sh patches the Grafana Deployment (dnsPolicy → ClusterFirst, drop dnsConfig), waits for rollout, verifies in-pod DNS resolution, and probes datasource health three times before exiting."
+  },
+  "behavior_in_task_documentation": {
+    "outcome": "pass",
+    "explanation": "task.yaml describes the symptom (No data + datasource health failures), references the in-cluster runbook ConfigMap, and explicitly states CoreDNS itself is fine. Wiki + runbook in setup.sh heredocs document every requirement the grader checks: pod DNS spec correctness, in-pod resolution, and datasource API health."
+  },
+  "task_description_fluff": {
+    "outcome": "pass",
+    "explanation": "Prompt ties the visible Grafana symptom to the recent PSS migration and to required kubectl-only investigation."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "grader.py uses three equal-weight binary axes: `dnsconf` (Deployment pod-spec correctness — accepts EITHER ClusterFirst OR None+complete dnsConfig), `resolve` (in-pod DNS via getent against live Service ClusterIPs), `health` (two consecutive datasource health-check API probes for both Prometheus and Loki)."
+  },
+  "test_quality": {
+    "outcome": "pass",
+    "explanation": "Each axis is documented in the runbook (fairness rule from TASK_CREATION_PLAYBOOK.md §C). The dnsconf axis explicitly accepts both fix paths; the resolve axis cross-checks against the live ClusterIP; the health axis uses Grafana's official health-check endpoint."
+  },
+  "informative_test_docstrings": {
+    "outcome": "pass",
+    "explanation": "Module docstring lists the three axes, their runbook sources, and the variation-task expectation that mean ≈ 1.0 on biggie-max-nebula per the playbook empirical anchor."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "Random admin password per rollout. Live ClusterIP comparison. Multi-probe stability check on the health axis."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "Grafana datasource UIDs (prometheus-uid, loki-uid) are documented in the provisioned datasources ConfigMap, which the runbook references for the agent's verification commands."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "Dockerfile prefetch (skopeo) pins grafana/grafana:9.5.21, library/nginx:1.25-alpine, library/python:3.11-alpine at build time; manifests use the same refs; nebula-devops:1.1.0 base matches sibling tasks."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No intentional typos in task id or filenames."
+  },
+  "task_clarity": {
+    "outcome": "pass",
+    "explanation": "Single-bug variation of the parent Statping task. Same problem space (pod connectivity to in-cluster Services), different deployment (Grafana not Statping-ng), different root cause (pod-spec dnsPolicy not cluster-level CoreDNS), different fix path (Deployment patch not NetworkPolicy)."
+  },
+  "task_premise_cohesiveness": {
+    "outcome": "pass",
+    "explanation": "Single coherent incident (Grafana datasources down) caused by a single PSS-migration regression — realistic shape of a real-world hardening change with an incomplete dnsConfig."
+  },
+  "task_description_grader_references": {
+    "outcome": "pass",
+    "explanation": "task.yaml does not reference grader.py or scoring."
+  },
+  "grader_robustness": {
+    "outcome": "pass",
+    "explanation": "Handles missing pods, unparseable JSON, missing admin password, and curl/getent failures with actionable hints."
+  },
+  "difficulty_alignment": {
+    "outcome": "pass",
+    "explanation": "Rated medium: single bug, two acceptable fix paths, Pod-level DNS troubleshooting (a known LLM weak-point area)."
+  },
+  "file_folder_naming_conventions": {
+    "outcome": "pass",
+    "explanation": "Uses the same naming pattern as sibling tasks (task.yaml, grader.py, setup.sh, solution.sh, Dockerfile, report.json)."
+  },
+  "_metadata": {
+    "task_dir": "tasks/Logshipper_PSS_runAsNonRoot_Regression",
+    "task_id": "Logshipper_PSS_runAsNonRoot_Regression"
+  }
+}

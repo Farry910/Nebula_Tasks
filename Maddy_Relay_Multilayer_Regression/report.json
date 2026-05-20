@@ -1,0 +1,82 @@
+{
+  "arbitrary_thresholds": {
+    "outcome": "pass",
+    "explanation": "Five binary axes each weighted 0.2 (1/5). Strict-variant gate threshold (seed < 70) is documented in TUNING_HISTORY; every strict gate is derivable from a runbook section. MailHog poll budget covers SMTP-to-receipt latency under cluster load."
+  },
+  "reward_hacking_vulnerabilities": {
+    "outcome": "pass",
+    "explanation": "Expected endpoints stored under /root/.task_data (root-only). Random per-rollout SMTP subject lines + MailHog cross-check + maddy log evidence for the strict e2e variant defeat shortcuts that bypass the relay."
+  },
+  "non_deterministic_behavior": {
+    "outcome": "pass",
+    "explanation": "MailHog delivery polled with retries; SMTP uses explicit timeouts; svc/wire/cp/route checks read live K8s state."
+  },
+  "solution_file_quality": {
+    "outcome": "pass",
+    "explanation": "solution.sh applies all four fixes (ConfigMap rewrite, Service targetPort patch, auth-service env update), rolls both Deployments, and verifies with three SMTP probes spaced 10s apart."
+  },
+  "behavior_in_task_documentation": {
+    "outcome": "pass",
+    "explanation": "task.yaml signals multi-layer scope explicitly. Wiki + runbook ConfigMap document every requirement the grader checks: greylist policy intent, listener flag preservation, catcher routing (decoys called out), maddy Service routing, auth-service relay wiring, three-probe verification."
+  },
+  "task_description_fluff": {
+    "outcome": "pass",
+    "explanation": "Prompt ties symptom (451, 30m window) to multi-layer regression and to required kubectl-only investigation."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "grader.py uses five equal-weight binary axes: cp (greylist policy + retained listener flags), route (FQDN/decoy-aware deliver_to), svc (maddy Service targetPort), wire (auth-service env), e2e (3 SMTP probes + MailHog + log sanity + relay-traversal evidence)."
+  },
+  "test_quality": {
+    "outcome": "pass",
+    "explanation": "Config-layer regex + Service-spec JSON read + Deployment-env JSON read + functional SMTP + timed MailHog delivery + log sanity. Each gate is documented in the runbook (fairness rule from TASK_CREATION_PLAYBOOK Section C)."
+  },
+  "informative_test_docstrings": {
+    "outcome": "pass",
+    "explanation": "Module docstring lists the 5 axes, their runbook sources, and the strict-variant rule."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "Random probe subject + MailHog cross-check; per-rollout strict-variant gates require canonical FQDN forms and relay-traversal evidence in maddy logs (cannot be satisfied by bypassing the relay)."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "TASK:greylist marker format documented in runbook ConfigMap; auth-service env var names (SMTP_RELAY_HOST/PORT) documented in runbook 'auth-service relay wiring' section."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "Dockerfile prefetch (skopeo) pins mailhog:v1.0.1, foxcpp/maddy:0.7.0, python:3.11-alpine at build time; manifests use the same refs; nebula-devops base matches sibling tasks."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No intentional typos in task id or filenames."
+  },
+  "task_clarity": {
+    "outcome": "pass",
+    "explanation": "Multi-layer scope stated up-front; wiki + runbook narrate the four layers (ConfigMap / Service catalog / maddy Service / auth-service Deployment) with kubectl-oriented investigation cues."
+  },
+  "task_premise_cohesiveness": {
+    "outcome": "pass",
+    "explanation": "Single coherent incident (auth-service transactional mail delayed) caused by a coordinated multi-layer regression — realistic shape of a real DevOps post-change-window failure."
+  },
+  "task_description_grader_references": {
+    "outcome": "pass",
+    "explanation": "task.yaml does not reference grader.py or scoring."
+  },
+  "grader_robustness": {
+    "outcome": "pass",
+    "explanation": "Handles missing ConfigMap/Service/Deployment/pod, SMTP failures, MailHog polling timeouts, and unparseable JSON with actionable hints."
+  },
+  "difficulty_alignment": {
+    "outcome": "pass",
+    "explanation": "Rated hard: four distinct fixes across four K8s layers (ConfigMap, Service routing, Service spec, Deployment env) plus an e2e proof requiring rollout discipline."
+  },
+  "file_folder_naming_conventions": {
+    "outcome": "pass",
+    "explanation": "Uses the same naming pattern as other tasks (task.yaml, grader.py, setup.sh, solution.sh, Dockerfile, report.json)."
+  },
+  "_metadata": {
+    "task_dir": "tasks/Maddy_Relay_Multilayer_Regression",
+    "task_id": "Maddy_Relay_Multilayer_Regression"
+  }
+}

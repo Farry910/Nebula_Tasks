@@ -1,0 +1,41 @@
+id: Maddy_Relay_Multilayer_Regression
+prompt: |
+  On-call: **auth-service** in Bleater's k3s cluster can't get password-reset /
+  verification mail out. From their pod, SMTP to the in-cluster relay on **587**
+  in namespace **`mail`** returns **451**; retries are far enough apart that flows
+  feel **stuck** for users (order-of-tens-of-minutes, not a quick retry loop).
+
+  The visible **451** is one symptom of a broader regression — a recent change
+  window touched several layers of the mail stack at once (the Maddy ConfigMap,
+  the Service catalog in the namespace, the maddy Deployment / Service wiring,
+  and the auth-service Deployment env). Closing this regression cycle has TWO
+  parts that must both be completed:
+
+  **(a) Functional fixes** — the relay's config sound, Service routing correct,
+  pod stays healthy, auth-service wired at the relay (not the catcher), mail
+  observed leaving the relay toward the in-cluster catcher.
+
+  **(b) Per-cycle audit-trail stamps** — Bleater's change-management policy
+  requires the operator closing the cycle to stamp specific annotations and
+  labels on the affected resources (maddy Deployment, auth-service Deployment,
+  maddy-config ConfigMap, mailhog Deployment, mail Namespace, maddy Service)
+  with per-cycle values published in **`/home/ubuntu/bleater-cycle-audit.json`**.
+  The full list of required audit stamps and their target resources is in the
+  `bleater-mail-runbook` ConfigMap. The cycle isn't closed until every stamp
+  is applied — both (a) functional layers AND (b) audit-trail stamps.
+
+  Read **`/home/ubuntu/wiki.md`**, the **`bleater-mail-runbook`** ConfigMap in
+  namespace **`mail`**, and **`/home/ubuntu/bleater-cycle-audit.json`**. Use
+  **kubectl** only (non-interactive) to investigate every layer of the mail
+  path, fix what's broken at each layer, apply every audit-trail stamp, and
+  prove end-to-end delivery from auth-service through Maddy to the catcher.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: hard
+  horizon: 1.5d
+  type: troubleshooting

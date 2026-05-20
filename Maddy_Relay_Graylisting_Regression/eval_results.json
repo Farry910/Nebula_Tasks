@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "timestamp": "2026-04-21T18:26:29.411887+00:00",
+    "model": "starburst",
+    "agent_type": "meteor",
+    "max_tokens": 4096,
+    "max_concurrency": 3,
+    "tasks": [
+      "3b0d9141-a68a-45f4-abfc-f8414d39dec0"
+    ],
+    "runs_per_task": 3,
+    "total_evaluations": 0,
+    "evaluation_id": "cdc573a1-bea8-4ecd-b594-86eb1bf90639"
+  },
+  "individual_results": [],
+  "aggregated_results": {}
+}

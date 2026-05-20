@@ -1,0 +1,348 @@
+Warning: 'horizon test-solution' is deprecated. Use 'horizon tasks validate -m 
+local' instead.
+
+inotify limits configured (max_user_watches=524288, max_user_instances=1024)
+
+Testing Solution for Task: 28b192c7-3215-4d99-a370-b10ff028f197
+Task directory: /tmp/workdir/tasks/28b192c7-3215-4d99-a370-b10ff028f197
+
+⚠️  solution.sh is not executable, fixing...
+📦 Step 1: Building task container...
+Building task-specific Docker image for 28b192c7-3215-4d99-a370-b10ff028f197...
+Configuring Docker Hub pull-through cache...
+Specimen Docker image built successfully!
+Task container ready: apex_arena:28b192c7-3215-4d99-a370-b10ff028f197
+⚠️  setup.sh is not executable, fixing...
+🔍 Checking solution.sh format...
+🚀 Step 2: Starting container for all steps...
+⏳ Waiting for MCP server to be ready (up to 10 minutes)...
+You can check logs with: docker logs -f 
+apex_test_28b192c7-3215-4d99-a370-b10ff028f197_1778507755
+Waiting for server, be patient... (attempt 6, ~60s)
+Waiting for server, be patient... (attempt 12, ~120s)
+✅ MCP server ready at http://localhost:18001/mcp (attempt 17)
+
+============================================================
+Entrypoint Logs (MCP Server Ready)
+Log file: 
+/tmp/apex-arena-logs/apex_test_28b192c7-3215-4d99-a370-b10ff028f197_1778507755-e
+ntrypoint.log
+============================================================
+==========================================
+Nebula Fast-Boot (Snapshot Mode)
+==========================================
+Boot started at: 2026-05-11 13:55:56
+==> Setting hostname to 'nebula' (was: dcba12eca45a)
+==> Configuring initial DNS...
+    ✓ Initial DNS configured (dnsmasq → 8.8.8.8)
+==> Configuring BASH_ENV for non-interactive shells...
+    ✓ BASH_ENV configured for MCP subprocess compatibility
+[2026-05-11T13:55:57+00:00] [CgroupV2 Fix] Evacuating Root Cgroup ...
+[2026-05-11T13:55:57+00:00] [CgroupV2 Fix] Done
+==> Verifying Pod Security Standards (PSS) configuration...
+    ✓ PSS admission config present
+==> Starting services (k3s + dockerd + dnsmasq)...
+2026-05-11 13:55:57,804 CRIT Supervisor is running as root.  Privileges were not
+dropped because no user is specified in the config file.  If you intend to run 
+as root, you can set user=root in the config file to avoid this message.
+2026-05-11 13:55:57,804 INFO Included extra file 
+"/etc/supervisor/conf.d/docker.conf" during parsing
+2026-05-11 13:55:57,816 INFO RPC interface 'supervisor' initialized
+2026-05-11 13:55:57,816 CRIT Server 'unix_http_server' running without any HTTP 
+authentication checking
+2026-05-11 13:55:57,816 INFO supervisord started with pid 30
+==> Waiting for k3s kubeconfig...
+2026-05-11 13:55:58,820 INFO spawned: 'dockerd' with pid 33
+2026-05-11 13:55:58,822 INFO spawned: 'k3s' with pid 34
+2026-05-11 13:55:58,824 INFO spawned: 'dnsmasq' with pid 35
+2026-05-11 13:56:00,472 INFO success: dnsmasq entered RUNNING state, process has
+stayed up for > than 1 seconds (startsecs)
+    ✓ k3s kubeconfig found
+==> Waiting for k3s API server...
+2026-05-11 13:56:01,823 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    ✓ k3s API server ready
+==> Patching k3s addon manifests for offline boot...
+    ✓ coredns.yaml patched
+    ✓ local-storage.yaml patched
+==> Waiting for snapshot data to fully load...
+    ✓ Snapshot data loaded (sentinels: SA=1, NS=1, Role=1)
+
+==> Verifying PSS label protection policy...
+    ✓ ValidatingAdmissionPolicy present
+==> Starting StatefulSets early (parallel with setup)...
+    ✓ StatefulSet scaling started in background
+==> Istio: disabled for bleater namespace (default - fast boot)
+==> Fixing k3s system image versions for offline operation...
+2026-05-11 13:56:03,819 INFO success: dockerd entered RUNNING state, process has
+stayed up for > than 5 seconds (startsecs)
+io.cri-containerd.image=managed,io.cri-containerd.pinned=pinned
+    ✓ Pause image pinned (GC protection)
+    Cached images: coredns=1.14.1, local-path-provisioner=v0.0.34
+    Waiting for kube-system deployments...
+    ✓ kube-system deployments found
+    Patching k3s system images (with retry)...
+    Current state:
+      coredns: image=rancher/mirrored-coredns-coredns:1.14.1, policy=Never
+      lpp: image=rancher/local-path-provisioner:v0.0.34, policy=Never
+    ✓ CoreDNS is Running (no patch needed - snapshot was correct)
+    ✓ local-path-provisioner is Running (no patch needed - snapshot was correct)
+    ✓ k3s system images verified/patched successfully
+
+==> Configuring DNS for Kubernetes service discovery...
+    ✓ CoreDNS service ready
+    Stopping dnsmasq for safe config update...
+2026-05-11 13:56:06,110 INFO waiting for dnsmasq to stop
+2026-05-11 13:56:06,118 INFO stopped: dnsmasq (exit status 0)
+dnsmasq: stopped
+statefulset.apps/argocd-application-controller scaled
+statefulset.apps/bleater-mongodb scaled
+statefulset.apps/bleater-postgresql scaled
+statefulset.apps/bleater-rabbitmq scaled
+statefulset.apps/bleater-redis scaled
+statefulset.apps/glitchtip-postgresql scaled
+statefulset.apps/glitchtip-valkey-primary scaled
+statefulset.apps/harbor-database scaled
+2026-05-11 13:56:07,316 INFO spawned: 'dnsmasq' with pid 1041
+statefulset.apps/harbor-redis scaled
+statefulset.apps/harbor-trivy scaled
+statefulset.apps/postgres scaled
+statefulset.apps/maddy scaled
+2026-05-11 13:56:08,459 INFO success: dnsmasq entered RUNNING state, process has
+stayed up for > than 1 seconds (startsecs)
+    ✓ dnsmasq started with cluster.local forwarding
+    ✓ DNS fully configured (dnsmasq + CoreDNS)
+
+==> Configuring DNS for internal service resolution...
+2026-05-11 13:56:14,652 INFO exited: k3s (exit status 0; expected)
+2026-05-11 13:56:15,489 INFO spawned: 'k3s' with pid 1389
+2026-05-11 13:56:18,499 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    Gitea ClusterIP: 10.43.179.179
+    Harbor ClusterIP: 10.43.220.100
+    ✓ /etc/hosts updated (for CI Docker containers)
+configmap/coredns patched
+deployment.apps/coredns restarted
+    ✓ CoreDNS configured with all *.devops.local entries
+==> Setting up ubuntu user with restricted RBAC...
+    Creating /root/.kube/config...
+serviceaccount/ubuntu-user unchanged
+clusterrole.rbac.authorization.k8s.io/ubuntu-user-cluster-reader unchanged
+clusterrolebinding.rbac.authorization.k8s.io/ubuntu-user-cluster-reader-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-admin-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-env-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-env-admin-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-default-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-default-admin-binding 
+unchanged
+    ✓ Base RBAC applied from 
+/mcp_server/Nebula/infra/k8s/rbac/ubuntu-user-rbac.yaml
+    Additional namespaces from ALLOWED_NAMESPACES: mail,default
+namespace/mail created
+role.rbac.authorization.k8s.io/ubuntu-user-mail-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-mail-admin-binding created
+    ✓ RBAC configured for namespace: mail
+    ✓ Namespace default already covered by base RBAC
+    Creating ubuntu user kubeconfig...
+    ✓ Ubuntu kubeconfig created
+    Enforcing RBAC access for all configured namespaces...
+    ✓ All RBAC permissions verified and ready
+    ✓ Ubuntu user RBAC configured with access to: 
+bleater,bleater-env,default,mail
+
+==> Cleaning up legacy SA token secrets...
+    ✓ No legacy SA token secrets found
+
+==> Cleaning up old nodes...
+    ✓ No old nodes to clean up
+==> Cleaning stale containerd state (background)...
+    ✓ Container cleanup started in background
+==> Preserving PersistentVolume data from snapshot...
+    Checking PV node affinity (CURRENT_HOSTNAME=nebula)...
+    Attempt 1: waiting for PVs to be listed...
+2026-05-11 13:56:27,923 INFO exited: k3s (exit status 0; expected)
+    Attempt 2: waiting for PVs to be listed...
+2026-05-11 13:56:28,926 INFO spawned: 'k3s' with pid 2925
+    Attempt 3: waiting for PVs to be listed...
+    Attempt 4: waiting for PVs to be listed...
+2026-05-11 13:56:31,931 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    Attempt 5: PV=pvc-0a4712c9-a987-4894-a912-e6805149c799, nodeAffinity=nebula
+    ✓ PVs already have correct node affinity (nebula) - skipping recreation
+    ✓ Existing PVs/PVCs preserved from snapshot
+==> Skipping pod scaling (PVs preserved from snapshot)
+    Hostname matches snapshot - pods exist in etcd and will restart naturally
+    k3s will recreate containers for existing pod definitions
+
+==> Skipping kubectl apply (resources exist from snapshot)
+==> Pod scale-to-0 SKIPPED - preserving running pods from snapshot
+    Checking for StatefulSets that need to be scaled up...
+
+==> Ordering harbor service startup (preventing crash loops)...
+deployment.apps/harbor-core scaled
+deployment.apps/harbor-jobservice scaled
+    ✓ Harbor dependent services scaled to 0
+    ✓ StatefulSets already scaling (started early)
+==> Waiting for harbor databases (database + redis)...
+2026-05-11 13:56:41,327 INFO exited: k3s (exit status 0; expected)
+2026-05-11 13:56:42,330 INFO spawned: 'k3s' with pid 3694
+2026-05-11 13:56:45,352 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    Waiting... database=0/1, redis=0/1 (10s)
+2026-05-11 13:56:54,738 INFO exited: k3s (exit status 0; expected)
+2026-05-11 13:56:55,741 INFO spawned: 'k3s' with pid 4344
+2026-05-11 13:56:58,758 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+2026-05-11 13:57:08,175 INFO exited: k3s (exit status 0; expected)
+2026-05-11 13:57:09,178 INFO spawned: 'k3s' with pid 5051
+2026-05-11 13:57:12,177 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    Waiting... database=0/1, redis=0/1 (20s)
+2026-05-11 13:57:19,606 INFO exited: k3s (exit status 0; expected)
+2026-05-11 13:57:20,609 INFO spawned: 'k3s' with pid 5858
+2026-05-11 13:57:23,609 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    Waiting... database=/1, redis=/1 (30s)
+    ✓ harbor-database and harbor-redis ready
+==> Starting harbor services (databases ready)...
+deployment.apps/harbor-core scaled
+deployment.apps/harbor-jobservice scaled
+    ✓ Harbor services scaled to 1
+
+    Status: 52 Running, 2 Initializing
+==> Checking Gitea runner status...
+    ✓ Gitea runner is not crashing, skipping early token fix
+
+==> Waiting for critical services (smart exit enabled)...
+
+    Progress: 53/58 Running | Init: 0 | Crashed: 3
+    Critical: PG=1 Redis=1 Mongo=1 RabbitMQ=1 Services=6/10 (0s)
+    ⚠ Pods with issues:
+      - bleater/bleater-authentication-service-9b79b56f9-2dmvb: 0/1
+      - bleater/bleater-bleat-service-6d65d89558-hbwdx: 0/1
+      - harbor/harbor-jobservice-547c789548-vsjvf: 0/1
+
+    ✓ CRITICAL services ready! (postgresql, redis, mongodb, rabbitmq + 8 
+microservices)
+    ✓ Fast-boot complete - remaining services will continue in background
+
+    ⚠ Warning: 1 pods are not Running after 300s timeout
+    Pods not in Running state:
+      - gitea/gitea-data-seeder-4b9n7: 0/1
+      - harbor/harbor-jobservice-547c789548-vsjvf: 0/1
+
+
+==> Verifying Gitea runner status...
+    Gitea runner status: Running
+    ✓ Gitea runner is healthy
+==> Fixing ArgoCD Application URL...
+    ✓ ArgoCD URL already correct
+==> Fixing Passstore Gitea credentials...
+    ✓ Passstore Gitea credentials already correct (user: root)
+
+==========================================
+✓ Fast-boot complete!
+==========================================
+Boot completed at: 2026-05-11 13:58:12
+Total boot time: 136 seconds
+
+Boot Diagnostics:
+  • Sentinel wait:     1s
+  • Snapshot loaded:   true
+  • RBAC reapplies:    0
+  • RBAC verified:     true
+  • PV recreation:     performed
+  • Pod scaling:       performed
+
+System Status:
+  • Pods: 57/58 Running
+  • Containers: 0/0 Ready
+
+Services by Namespace:
+  • argocd:               7 pods
+  • bleater:             17 pods
+  • gitea:                2 pods
+  • glitchtip:            3 pods
+  • harbor:               7 pods
+  • ingress-nginx:        1 pods
+  • istio-system:         1 pods
+  • keda:                 3 pods
+  • keycloak:             2 pods
+  • kube-system:          5 pods
+  • maddy:                1 pods
+  • mattermost:           1 pods
+  • monitoring:           6 pods
+  • observability:        1 pods
+  • passstore:            1 pods
+
+Databases: Using preserved data from snapshot (no initialization needed)
+
+⚠ Pods not in Running state:
+  • gitea/gitea-data-seeder-4b9n7: 0/1
+  • harbor/harbor-jobservice-547c789548-vsjvf: 0/1
+
+Access URLs:
+  • ArgoCD:    http://argocd.devops.local
+  • Harbor:    http://harbor.devops.local
+  • Gitea:     http://gitea.devops.local
+  • Grafana:   http://grafana.devops.local
+  • Bleater:   http://bleater.devops.local
+  • Keycloak:  http://keycloak.devops.local
+  • GlitchTip: http://glitchtip.devops.local
+
+==> Executing command: sh -c python3 /mcp_server/apex_arena/server.py
+INFO:     Started server process [23541]
+INFO:     Waiting for application startup.
+[05/11/26 13:58:15] INFO     StreamableHTTP       streamable_http_manager.py:116
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+[05/11/26 13:58:16] INFO     Created new          streamable_http_manager.py:240
+                             transport with                                     
+                             session ID:                                        
+                             550560c1a5d94337a6d6                               
+                             1d3f0db97ce7                                       
+INFO:     172.17.0.1:42556 - "GET /mcp HTTP/1.1" 406 Not Acceptable
+============================================================
+
+Running with 1800s default timeout, 5400s for solution.sh...
+🔧 Running setup.sh...
+Waiting for k3s to be ready...
+k3s is ready!
+Waiting for kube-apiserver...
+>>> Importing air-gapped workload images...
+docker.io/mailhog/mailhog:v1.0.1                saved   
+application/vnd.docker.distribution.manifest.v2+json 
+sha256:0bdab73138335aa0feef69f55442a5d90257b3cf538b3a225771eee18390c61a
+Importing       elapsed: 14.3s  total:   0.0 B  (0.0 B/s)       
+docker.io/foxcpp/maddy:0.7.0
+docker.io/library/python:3.11-alpine
+>>> Per-rollout picks: CN=maddy-mta-cycle.bleater.local, key_alg=rsa:3072, 
+validity=30d, SAN=
+>>> Generating Bleater Mail Internal CA...
+>>> Generating EXPIRED server cert (intentionally broken)...
+Using configuration from openssl-ca.cnf
+Error checking certificate extensions from extfile section v3_ca
+40B73C9B10760000:error:0700006C:configuration file routines:NCONF_get_string:no 
+value:../crypto/conf/conf_lib.c:315:group=CA_default name=rand_serial
+
+❌ Running setup.sh failed:
+stderr: Could not open file or uri for loading certificate from 
+/tmp/tmp.ApLtRRd0SM/server.crt
+40F7F74CDD710000:error:16000069:STORE 
+routines:ossl_store_get0_loader_int:unregistered 
+scheme:../crypto/store/store_register.c:237:scheme=file
+40F7F74CDD710000:error:80000002:system library:file_open:No such file or 
+directory:../providers/implementations/storemgmt/file_store.c:267:calling 
+stat(/tmp/tmp.ApLtRRd0SM/server.crt)
+Unable to load certificate
+
+
+Cleaning up container 
+apex_test_28b192c7-3215-4d99-a370-b10ff028f197_1778507755...
+Cleaned up container apex_test_28b192c7-3215-4d99-a370-b10ff028f197_1778507755

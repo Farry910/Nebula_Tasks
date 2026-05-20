@@ -1,0 +1,82 @@
+{
+  "arbitrary_thresholds": {
+    "outcome": "pass",
+    "explanation": "Six binary axes each weighted 1/6. Each gate checks a structural property (projection items.key, mounted file content, deployment annotation, namespace annotation, resourceVersion ordering) or a documented log signal — no arbitrary timeouts or count thresholds."
+  },
+  "reward_hacking_vulnerabilities": {
+    "outcome": "pass",
+    "explanation": "Per-rollout random values (db_index, log_token, audit_annotation_key, order_signature) stored under /root/.task_data (root:600); discoverable to the agent only via the /var/lib/bleater-state/redis-consolidation-*.json snapshot (mode 0644). Decoy older-cycle snapshots prevent hardcoded values. The mounted-file check exec's into the running pod, so the agent cannot spoof by patching the ConfigMap alone — the projection items.key must route correctly."
+  },
+  "non_deterministic_behavior": {
+    "outcome": "pass",
+    "explanation": "Grader sleeps 10s before reading to let the agent's last rollout settle into the running pod's filesystem. ResourceVersion comparison is monotonic. All checks read structural fields, not flaky runtime metrics."
+  },
+  "solution_file_quality": {
+    "outcome": "pass",
+    "explanation": "solution.sh annotates the namespace FIRST (order-signature), then patches the timeline-service Deployment in a single consolidated kubectl patch (projection items.key + audit annotation + log token env), waits for rollout, and prints sample logs for both services as proof."
+  },
+  "behavior_in_task_documentation": {
+    "outcome": "pass",
+    "explanation": "task.yaml describes the visible symptom (wrong timeline data), references the in-cluster `bleater-consolidation-runbook` ConfigMap and /home/ubuntu/wiki.md, and signals multi-layer scope. The runbook in setup.sh enumerates every requirement the grader checks: ConfigMap layer, projection layer, mounted-file layer, workload-rollout, runtime-evidence, audit-trail (Deployment annotation + namespace order-signature)."
+  },
+  "task_description_fluff": {
+    "outcome": "pass",
+    "explanation": "Prompt ties the visible user-facing symptom (wrong timelines) to the consolidation change-window and to required kubectl-only investigation across multiple layers."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "grader.py uses six equal-weight binary axes: `projection` (Deployment volume items.key matches expected non-decoy timeline key), `db_index` (mounted /etc/config/redis.conf has cycle's pinned select N), `logs` (timeline-service stdout has both the db phrase AND the cycle's log token), `rollout` (resourceVersion advanced AND bleat-service projection untouched), `audit_annotation` (Deployment has the per-cycle annotation key), `order_signature` (namespace stamped with cycle's signature BEFORE deployment patched). Each axis is documented in the runbook."
+  },
+  "test_quality": {
+    "outcome": "pass",
+    "explanation": "Every grader sub-check traces to a runbook/wiki line (fairness rule §C). The decoy ConfigMap keys (`redis.conf.timeline-legacy`, `redis.conf.timeline-staging`) and decoy snapshot files (older dates) reject hardcoded shortcuts. The `bleat_untouched` sub-check inside `rollout` ensures the agent's fix doesn't break the sibling service."
+  },
+  "informative_test_docstrings": {
+    "outcome": "pass",
+    "explanation": "Module docstring enumerates the six axes, the per-rollout-random values, and the empirical-expected-mean rationale citing TASK_CREATION_PLAYBOOK.md anchors."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "Per-rollout random db_index, log_token, audit_annotation_key, order_signature. Decoy older-cycle snapshot files. Decoy ConfigMap keys with wrong db indices. Mounted-file check exec's into the running pod to verify projection actually routed correctly."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "ConfigMap key layout (`redis.conf.bleat`, `redis.conf.timeline`, decoys) is consistent and documented in the runbook. Audit snapshot JSON schema is the same across all decoys and the real file."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "Dockerfile prefetch (skopeo) pins docker.io/library/python:3.11-alpine at build time; the manifests use the same ref; nebula-devops:1.1.0 base matches sibling tasks."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No intentional typos in task id or filenames."
+  },
+  "task_clarity": {
+    "outcome": "pass",
+    "explanation": "Single coherent incident (timeline-service silently reading bleat's Redis config block due to misconfigured projection items.key) with multi-layer follow-through (projection fix + mount verification + workload rollout + audit-trail closure). Matches the original task idea spec."
+  },
+  "task_premise_cohesiveness": {
+    "outcome": "pass",
+    "explanation": "Realistic shape of a post-consolidation regression: a shared ConfigMap was created, two services were updated to mount it, one service's items.key was misconfigured and silently fell back to the wrong block. Identical to real-world ConfigMap key-collision incidents."
+  },
+  "task_description_grader_references": {
+    "outcome": "pass",
+    "explanation": "task.yaml does not reference grader.py or scoring."
+  },
+  "grader_robustness": {
+    "outcome": "pass",
+    "explanation": "Handles missing pods, unparseable JSON, missing snapshot files, missing annotations, and kubectl-exec failures with actionable hints. Accepts both projected-volume and direct configMap volume forms in `_volume_items`."
+  },
+  "difficulty_alignment": {
+    "outcome": "pass",
+    "explanation": "Rated medium: multi-layer scope (5 layers), but each individual layer is a familiar K8s pattern. The discriminator is whether the agent reads the audit snapshot carefully to pick the right per-cycle values."
+  },
+  "file_folder_naming_conventions": {
+    "outcome": "pass",
+    "explanation": "Uses the same naming pattern as sibling tasks (task.yaml, grader.py, setup.sh, solution.sh, Dockerfile, report.json, prefetch_inject_repotag.py, local/)."
+  },
+  "_metadata": {
+    "task_dir": "tasks/Timeline_ConfigMap_Key_Projection_Collision",
+    "task_id": "Timeline_ConfigMap_Key_Projection_Collision"
+  }
+}

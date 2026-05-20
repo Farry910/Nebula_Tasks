@@ -1,0 +1,9 @@
+{
+  "build_id": "val-deba56d6-1779224071576",
+  "type": "standard",
+  "status": "failed",
+  "score": null,
+  "passed": false,
+  "feedback": "process \"/bin/sh -c apt-get update     && apt-get install -y",
+  "updated_at": "2026-05-19T20:54:31.775Z"
+}

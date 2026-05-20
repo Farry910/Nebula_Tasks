@@ -1,0 +1,9 @@
+{
+  "build_id": "val-deba56d6-1779078049003",
+  "type": "standard",
+  "status": "passed",
+  "score": 1,
+  "passed": true,
+  "feedback": "============================================================\nPASS: Timeline ConfigMap key-projection collision\n============================================================",
+  "updated_at": "2026-05-18T04:21:04.361Z"
+}

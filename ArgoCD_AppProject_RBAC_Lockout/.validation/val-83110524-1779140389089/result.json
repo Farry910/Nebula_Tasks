@@ -1,0 +1,9 @@
+{
+  "build_id": "val-83110524-1779140389089",
+  "type": "standard",
+  "status": "passed",
+  "score": 1,
+  "passed": true,
+  "feedback": "[PASS] proj_dest: destinations include apps and fanout namespaces\n[PASS] proj_kind: clusterResourceWhitelist includes IngressClass\n[PASS] proj_audit: audit annotation matches handover (sec-handover-cycle-7)\n[PASS] rbac_dev: role bleater-engineering has full app-lifecycle verbs on \nbleater-pipelines-proj/*\n[PASS] rbac_ops: ops role bleater-sre correctly scoped to \nbleater-pipelines-proj/*\n[PASS] rbac_updater: image-updater SA bound to role bleater-imageupdater-sa with\nsync on bleater-pipelines-proj/*\n[PASS] app_fanout: fanout Application destination namespace == bleater-fanout\n[PASS] img_tag: all 4 Deployments carry image-tag=v2026.05.17-cccc3333",
+  "updated_at": "2026-05-18T21:39:49.248Z"
+}

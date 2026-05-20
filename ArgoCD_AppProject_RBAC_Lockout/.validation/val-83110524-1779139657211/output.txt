@@ -1,0 +1,460 @@
+Warning: 'horizon test-solution' is deprecated. Use 'horizon tasks validate -m 
+local' instead.
+
+inotify limits configured (max_user_watches=524288, max_user_instances=1024)
+
+Testing Solution for Task: 83110524-a693-4b3a-9355-e012ac94b9a2
+Task directory: /tmp/workdir/tasks/83110524-a693-4b3a-9355-e012ac94b9a2
+
+⚠️  solution.sh is not executable, fixing...
+📦 Step 1: Building task container...
+Building task-specific Docker image for 83110524-a693-4b3a-9355-e012ac94b9a2...
+Specimen Docker image built successfully!
+Task container ready: apex_arena:83110524-a693-4b3a-9355-e012ac94b9a2
+⚠️  setup.sh is not executable, fixing...
+🔍 Checking solution.sh format...
+🚀 Step 2: Starting container for all steps...
+⏳ Waiting for MCP server to be ready (up to 10 minutes)...
+You can check logs with: docker logs -f 
+apex_test_83110524-a693-4b3a-9355-e012ac94b9a2_1779140079
+Waiting for server, be patient... (attempt 6, ~60s)
+✅ MCP server ready at http://localhost:18001/mcp (attempt 11)
+
+============================================================
+Entrypoint Logs (MCP Server Ready)
+Log file: 
+/tmp/apex-arena-logs/apex_test_83110524-a693-4b3a-9355-e012ac94b9a2_1779140079-e
+ntrypoint.log
+============================================================
+==========================================
+Nebula Fast-Boot (Snapshot Mode)
+==========================================
+Boot started at: 2026-05-18 21:34:40
+==> Setting hostname to 'nebula' (was: 48d4718440bc)
+==> Configuring initial DNS...
+    ✓ Initial DNS configured (dnsmasq → 8.8.8.8)
+==> Configuring BASH_ENV for non-interactive shells...
+    ✓ BASH_ENV configured for MCP subprocess compatibility
+[2026-05-18T21:34:40+00:00] [CgroupV2 Fix] Evacuating Root Cgroup ...
+[2026-05-18T21:34:40+00:00] [CgroupV2 Fix] Done
+==> Verifying Pod Security Standards (PSS) configuration...
+    ✓ PSS admission config present
+==> Starting services (k3s + dockerd + dnsmasq)...
+2026-05-18 21:34:40,880 CRIT Supervisor is running as root.  Privileges were not
+dropped because no user is specified in the config file.  If you intend to run 
+as root, you can set user=root in the config file to avoid this message.
+2026-05-18 21:34:40,880 INFO Included extra file 
+"/etc/supervisor/conf.d/docker.conf" during parsing
+2026-05-18 21:34:40,885 INFO RPC interface 'supervisor' initialized
+2026-05-18 21:34:40,885 CRIT Server 'unix_http_server' running without any HTTP 
+authentication checking
+2026-05-18 21:34:40,885 INFO supervisord started with pid 30
+==> Waiting for k3s kubeconfig...
+2026-05-18 21:34:41,888 INFO spawned: 'dockerd' with pid 33
+2026-05-18 21:34:41,891 INFO spawned: 'k3s' with pid 34
+2026-05-18 21:34:41,893 INFO spawned: 'dnsmasq' with pid 35
+2026-05-18 21:34:42,974 INFO success: dnsmasq entered RUNNING state, process has
+stayed up for > than 1 seconds (startsecs)
+    ✓ k3s kubeconfig found
+==> Waiting for k3s API server...
+2026-05-18 21:34:44,894 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    ✓ k3s API server ready
+==> Patching k3s addon manifests for offline boot...
+    ✓ coredns.yaml patched
+    ✓ local-storage.yaml patched
+==> Waiting for snapshot data to fully load...
+    ✓ Snapshot data loaded (sentinels: SA=1, NS=1, Role=1)
+
+==> Verifying PSS label protection policy...
+    ✓ ValidatingAdmissionPolicy present
+==> Starting StatefulSets early (parallel with setup)...
+    ✓ StatefulSet scaling started in background
+==> Istio: disabled for bleater namespace (default - fast boot)
+==> Fixing k3s system image versions for offline operation...
+io.cri-containerd.pinned=pinned,io.cri-containerd.image=managed
+    ✓ Pause image pinned (GC protection)
+    Cached images: coredns=1.14.1, local-path-provisioner=v0.0.34
+    Waiting for kube-system deployments...
+    ✓ kube-system deployments found
+    Patching k3s system images (with retry)...
+    Current state:
+      coredns: image=rancher/mirrored-coredns-coredns:1.14.1, policy=Never
+      lpp: image=rancher/local-path-provisioner:v0.0.34, policy=Never
+    ✓ CoreDNS is Running (no patch needed - snapshot was correct)
+    ✓ local-path-provisioner is Running (no patch needed - snapshot was correct)
+    ✓ k3s system images verified/patched successfully
+
+==> Configuring DNS for Kubernetes service discovery...
+    ✓ CoreDNS service ready
+    Stopping dnsmasq for safe config update...
+2026-05-18 21:34:47,557 INFO success: dockerd entered RUNNING state, process has
+stayed up for > than 5 seconds (startsecs)
+2026-05-18 21:34:47,561 INFO waiting for dnsmasq to stop
+2026-05-18 21:34:47,569 INFO stopped: dnsmasq (exit status 0)
+dnsmasq: stopped
+statefulset.apps/argocd-application-controller scaled
+statefulset.apps/bleater-mongodb scaled
+statefulset.apps/bleater-postgresql scaled
+statefulset.apps/bleater-rabbitmq scaled
+statefulset.apps/bleater-redis scaled
+statefulset.apps/glitchtip-postgresql scaled
+statefulset.apps/glitchtip-valkey-primary scaled
+2026-05-18 21:34:48,735 INFO spawned: 'dnsmasq' with pid 1010
+statefulset.apps/harbor-database scaled
+statefulset.apps/harbor-redis scaled
+statefulset.apps/harbor-trivy scaled
+statefulset.apps/postgres scaled
+statefulset.apps/maddy scaled
+2026-05-18 21:34:49,743 INFO success: dnsmasq entered RUNNING state, process has
+stayed up for > than 1 seconds (startsecs)
+    ✓ dnsmasq started with cluster.local forwarding
+    ✓ DNS fully configured (dnsmasq + CoreDNS)
+
+==> Configuring DNS for internal service resolution...
+2026-05-18 21:34:54,280 INFO exited: k3s (exit status 0; expected)
+2026-05-18 21:34:55,283 INFO spawned: 'k3s' with pid 1740
+2026-05-18 21:34:58,286 INFO success: k3s entered RUNNING state, process has 
+stayed up for > than 3 seconds (startsecs)
+    Gitea ClusterIP: 10.43.179.179
+    Harbor ClusterIP: 10.43.220.100
+    ✓ /etc/hosts updated (for CI Docker containers)
+configmap/coredns patched
+deployment.apps/coredns restarted
+    ✓ CoreDNS configured with all *.devops.local entries
+==> Setting up ubuntu user with restricted RBAC...
+    Creating /root/.kube/config...
+serviceaccount/ubuntu-user unchanged
+clusterrole.rbac.authorization.k8s.io/ubuntu-user-cluster-reader unchanged
+clusterrolebinding.rbac.authorization.k8s.io/ubuntu-user-cluster-reader-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-admin-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-env-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-env-admin-binding 
+unchanged
+role.rbac.authorization.k8s.io/ubuntu-user-default-admin unchanged
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-default-admin-binding 
+unchanged
+    ✓ Base RBAC applied from 
+/mcp_server/Nebula/infra/k8s/rbac/ubuntu-user-rbac.yaml
+    Additional namespaces from ALLOWED_NAMESPACES: 
+argocd,bleater,bleater-apps,bleater-services,bleater-fanout,fanout-svc,bleater-e
+vents,bleater-system,bleater-platform-system,default
+namespace/argocd configured
+role.rbac.authorization.k8s.io/ubuntu-user-argocd-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-argocd-admin-binding created
+    ✓ RBAC configured for namespace: argocd
+    ✓ Namespace bleater already covered by base RBAC
+namespace/bleater-apps created
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-apps-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-apps-admin-binding 
+created
+    ✓ RBAC configured for namespace: bleater-apps
+namespace/bleater-services created
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-services-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-services-admin-binding
+created
+    ✓ RBAC configured for namespace: bleater-services
+namespace/bleater-fanout created
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-fanout-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-fanout-admin-binding 
+created
+    ✓ RBAC configured for namespace: bleater-fanout
+namespace/fanout-svc created
+role.rbac.authorization.k8s.io/ubuntu-user-fanout-svc-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-fanout-svc-admin-binding 
+created
+    ✓ RBAC configured for namespace: fanout-svc
+namespace/bleater-events created
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-events-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-events-admin-binding 
+created
+    ✓ RBAC configured for namespace: bleater-events
+namespace/bleater-system created
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-system-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-system-admin-binding 
+created
+    ✓ RBAC configured for namespace: bleater-system
+namespace/bleater-platform-system created
+role.rbac.authorization.k8s.io/ubuntu-user-bleater-platform-system-admin created
+rolebinding.rbac.authorization.k8s.io/ubuntu-user-bleater-platform-system-admin-
+binding created
+    ✓ RBAC configured for namespace: bleater-platform-system
+    ✓ Namespace default already covered by base RBAC
+    Creating ubuntu user kubeconfig...
+    ✓ Ubuntu kubeconfig created
+    Enforcing RBAC access for all configured namespaces...
+    ✓ All RBAC permissions verified and ready
+    ✓ Ubuntu user RBAC configured with access to: 
+argocd,bleater,bleater-apps,bleater-env,bleater-events,bleater-fanout,bleater-pl
+atform-system,bleater-services,bleater-system,default,fanout-svc
+
+==> Cleaning up legacy SA token secrets...
+    ✓ No legacy SA token secrets found
+
+==> Cleaning up old nodes...
+    ✓ No old nodes to clean up
+==> Cleaning stale containerd state (background)...
+    ✓ Container cleanup started in background
+==> Preserving PersistentVolume data from snapshot...
+    Checking PV node affinity (CURRENT_HOSTNAME=nebula)...
+    Attempt 1: PV=pvc-0a4712c9-a987-4894-a912-e6805149c799, nodeAffinity=nebula
+    ✓ PVs already have correct node affinity (nebula) - skipping recreation
+    ✓ Existing PVs/PVCs preserved from snapshot
+==> Skipping pod scaling (PVs preserved from snapshot)
+    Hostname matches snapshot - pods exist in etcd and will restart naturally
+    k3s will recreate containers for existing pod definitions
+
+==> Skipping kubectl apply (resources exist from snapshot)
+==> Pod scale-to-0 SKIPPED - preserving running pods from snapshot
+    Checking for StatefulSets that need to be scaled up...
+
+==> Ordering harbor service startup (preventing crash loops)...
+deployment.apps/harbor-core scaled
+deployment.apps/harbor-jobservice scaled
+    ✓ Harbor dependent services scaled to 0
+    ✓ StatefulSets already scaling (started early)
+==> Waiting for harbor databases (database + redis)...
+3317274de346ad5268f4cd4c2a851b04627d3f29d05a3b1a65adcf6563db1cb6
+4578ab1c890defa78e7dda282bc3dc68633e102b5149d488f8d3fe1804388c55
+6778b71fc01ea232aa89e81135a14bb65b3a9866f189d526cfd7aa748a0cf5ab
+16b873d80f95350bef61d862aff5cf1e6bdf056c3e992798e0920af2e221442f
+c0abab25f732bd739aa9386aa63b6f4256e466cf2e3d2dfbc48d96dd2877e5c7
+8d97193e1596815c438a798bdc103be289b9cedbf79b0b124ab77673c3799caf
+0d2edd782df2474ba2523e777de974c4e70c0f8a4c9842c0fe38aad9dbbcd31a
+5a7df096e1a7ab0ceee9bf93b556330024ef6b2c4e1227e063ce1e0c743d739b
+003d77e14fc92555451f74325e9a2207410e4d3b73d60edda6d3f745ca2494bf
+5fbddb72cc228d267a24b0278eba823012bd61897e5497c371e87e5631d6b816
+83771028c632b00302abd96d8fbd21c11e5764d051fa96b1e8fab25f0ab5d153
+24690b3dbffc964210a7c7a3edbed419b52a44634fc5bdeb35b52c02b454d740
+1f481385cdde798d08fa6703ec215e0e1d6a131773f67ee3cf73e9e9135bcf54
+a27574bac50813f6dde0b93d2bb2e157ded58aa020067857ba0694a5eb6cf3ab
+ce26ff38bc65d1b17fecafe23d9a7d3ea7c1287288eb7e2053f47b2d77b427b5
+b9ada2ef27e26ed0a1832928a9cbbdb44fef916cefe64db93de738b3b8615a58
+ee5af4ba285ddfc3cae7d96f60f500f7b00458dcbb67c39f3062ce4823dbd10f
+9fd9b49970e564e24222c2aa15fc220a1bf251a093a4cb690c9bef7f70ea720a
+edb6d7bba90b70554e329c6df78f1b41bfdcfa30596fc3f7d88af5541b331554
+4e4f02a52a89e037f35cde9ae41664d727374689cd11102c3cc4e3637353ed26
+00b632cef4190e4b54fcbdb04f0ba6ba231f1a2e0e466891bfd7281d8ca09e3a
+d82fb3952fea6f22a20d1833724c9c8b8b1dda59e782bcd02ddb0f396933751c
+eb6963644e0230685a2bd7cfca76e494aa1c236396a8931b3827ddf7b85598ed
+a1acc1896e9673c2060518a9a618dd1e3cba3960b1ad2f962225b3b811628bad
+5d298b7a2f8732c7b9d90a9743ec1926e13ca582d61396db49b395207a1052be
+bd91497d63a776714208614ee8b821daebe456c88e485044c078a6a1e524521c
+f1e850e6c006f3326b0e308f07de847b6e25dde8b007fc49031bbc095508f52c
+c2a50a56ad1b60a87a4d207e191749f3e734da2de837bbc5d1f08f1963218dba
+a4088e74cbfd1fc6b5e6a4dbc9e1155050a692fa58c09b488b7bea580831e91f
+9f2aa367edcc9e6ccc546188beab24924e8264657bbadbcc89e6037588de54e2
+84e068eb648b2ba06f78a79cadafea8bdbd96ac6b93a2174f2764933e35bef4b
+0775d7252969ef87804366d483ebae292f7aac2cd1ff4d9bf6f3c5de4ce9628e
+1122f06aa030792c24c48315fec19d6616fd549c7a9b4783d09c8492979be808
+ffb64be2f385b0d5dd4091a24ae56200e7668986d83be75f65c225bd32127e1f
+38128b487f0842b709cfce4cbd73d4a8dc58204f0d8064e26ad71e1c4c3c3710
+43681b29a824623356b8ddef8747c8adfc4da60564d2651ff976f4e0e3dcff6f
+d983da2e03083bb4ef8eed7934a9e75fafe320e4ea03502e7fc1dced93d6442d
+c2d9baf6199376cb41148ac9b66c601597f6781879853b85a968c02ce1a5c852
+78fefd759bb5a3c1ebdabf28a9435d55d3a3124f3bec38adcec868b7e2e96e7d
+550468f596b7f5a227fd44ec5f2c6c7fe1efff85a2f05f4b7f374120c41a244d
+ce35c44d04c42e9c17b631e9385f540ea8b0c5dfd7c55753b819bfb173ab3343
+eb05002827abe24fbda8644ca60a7b82531fd5b304b7a1b4c97dd59bc4e4ef4f
+ec477b616fa8beb5173ca9aa80714824010b33cf50f9d23cc35ecbd5e3603890
+e8bdfb7f1479cf5bb32fef9926abbd065214b50231a90d2cfc0780317ff86584
+f41e3c50ff6c273646b486be13f724b0d4613eeffcd65c9e1f9fb3bf917535d4
+eafbf0a7d9899945a5bfcb23b6fefc6ea99f90bc852cbdece799010177da1843
+9e89685d0beffba35e9355bb800c950a1591af91916f87a4977c424c68a4e464
+5fe0fa7241e2307b9b4d4830b1f32a73f3f24d22a0d766e14f42c9ef11c57b90
+47b441c645129bf5baf0f6bf1f507af57ba9f9ebd98f108799b824f4a005acd5
+abff2d5d16e5a190a62baf3a4f60a317ce7add5c8261ebead93728030618a690
+    ✓ harbor-database and harbor-redis ready
+==> Starting harbor services (databases ready)...
+deployment.apps/harbor-core scaled
+deployment.apps/harbor-jobservice scaled
+    ✓ Harbor services scaled to 1
+
+    Status: 49 Running, 2 Initializing
+==> Checking Gitea runner status...
+    ✓ Gitea runner is not crashing, skipping early token fix
+
+==> Waiting for critical services (smart exit enabled)...
+
+    Progress: 52/58 Running | Init: 0 | Crashed: 3
+    Critical: PG=1 Redis=1 Mongo=1 RabbitMQ=1 Services=5/10 (0s)
+    ⚠ Pods with issues:
+      - bleater/bleater-authentication-service-9b79b56f9-2dmvb: 0/1
+      - bleater/bleater-bleat-service-6d65d89558-hbwdx: 0/1
+      - bleater/bleater-like-service-b596549f4-xwbwc: 0/1
+      - harbor/harbor-jobservice-547c789548-f68jj: 0/1
+    Progress: 56/58 Running | Init: 0 | Crashed: 2
+    Critical: PG=1 Redis=1 Mongo=1 RabbitMQ=1 Services=7/10 (5s)
+    Progress: 56/58 Running | Init: 0 | Crashed: 2
+    Critical: PG=1 Redis=1 Mongo=1 RabbitMQ=1 Services=7/10 (10s)
+
+    ✓ CRITICAL services ready! (postgresql, redis, mongodb, rabbitmq + 8 
+microservices)
+    ✓ Fast-boot complete - remaining services will continue in background
+
+    ⚠ Warning: 1 pods are not Running after 300s timeout
+    Pods not in Running state:
+      - gitea/gitea-data-seeder-4b9n7: 0/1
+      - harbor/harbor-jobservice-547c789548-f68jj: 0/1
+
+
+==> Verifying Gitea runner status...
+    Gitea runner status: Running
+    ✓ Gitea runner is healthy
+==> Fixing ArgoCD Application URL...
+    ✓ ArgoCD URL already correct
+==> Fixing Passstore Gitea credentials...
+    ✓ Passstore Gitea credentials already correct (user: root)
+
+==========================================
+✓ Fast-boot complete!
+==========================================
+Boot completed at: 2026-05-18 21:35:56
+Total boot time: 76 seconds
+
+Boot Diagnostics:
+  • Sentinel wait:     1s
+  • Snapshot loaded:   true
+  • RBAC reapplies:    0
+  • RBAC verified:     true
+  • PV recreation:     performed
+  • Pod scaling:       performed
+
+System Status:
+  • Pods: 58/58 Running
+  • Containers: 0/0 Ready
+
+Services by Namespace:
+  • argocd:               7 pods
+  • bleater:             17 pods
+  • gitea:                2 pods
+  • glitchtip:            3 pods
+  • harbor:               7 pods
+  • ingress-nginx:        1 pods
+  • istio-system:         1 pods
+  • keda:                 3 pods
+  • keycloak:             2 pods
+  • kube-system:          5 pods
+  • maddy:                1 pods
+  • mattermost:           1 pods
+  • monitoring:           6 pods
+  • observability:        1 pods
+  • passstore:            1 pods
+
+Databases: Using preserved data from snapshot (no initialization needed)
+
+Access URLs:
+  • ArgoCD:    http://argocd.devops.local
+  • Harbor:    http://harbor.devops.local
+  • Gitea:     http://gitea.devops.local
+  • Grafana:   http://grafana.devops.local
+  • Bleater:   http://bleater.devops.local
+  • Keycloak:  http://keycloak.devops.local
+  • GlitchTip: http://glitchtip.devops.local
+
+==> Executing command: sh -c python3 /mcp_server/apex_arena/server.py
+INFO:     Started server process [22497]
+INFO:     Waiting for application startup.
+[05/18/26 21:35:58] INFO     StreamableHTTP       streamable_http_manager.py:116
+                             session manager                                    
+                             started                                            
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+[05/18/26 21:36:00] INFO     Created new          streamable_http_manager.py:240
+                             transport with                                     
+                             session ID:                                        
+                             dc42d95a0a6f4603ab83                               
+                             614ca6b88e1e                                       
+INFO:     172.17.0.1:38956 - "GET /mcp HTTP/1.1" 406 Not Acceptable
+============================================================
+
+Running with 1800s default timeout, 5400s for solution.sh...
+🔧 Running setup.sh...
+Waiting for k3s to be ready...
+k3s is ready!
+Waiting for kube-apiserver...
+Waiting for node to be Ready (NoSchedule taint cleared)...
+node/nebula condition met
+>>> Importing air-gapped workload images (prefetch tars)...
+>>> §G: picking per-rollout handover values...
+>>> §G picks: project=bleater-team-proj apps_ns=bleater-services 
+fanout_ns=bleater-events
+>>> §G picks: role_dev=bleater-dev role_ops=bleater-platform-ops 
+iusa=argocd-image-updater
+>>> §G picks: cluster_kind=PriorityClass audit=sec-handover-may-rev3 
+img_tag=v2026.05.17-cccc3333
+>>> Installing ArgoCD CRDs (AppProject, Application)...
+customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io configured
+customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io 
+configured
+>>> Creating namespaces...
+namespace/argocd configured
+namespace/bleater-services configured
+namespace/bleater-events configured
+namespace/bleater-system configured
+namespace/bleater-platform-system configured
+>>> Creating broken AppProject bleater-team-proj...
+appproject.argoproj.io/bleater-team-proj created
+>>> Creating broken argocd-rbac-cm...
+configmap/argocd-rbac-cm configured
+>>> Creating 4 Bleater service Deployments in bleater-services (stale tags)...
+deployment.apps/auth-service created
+deployment.apps/bleat-service created
+deployment.apps/timeline-service created
+deployment.apps/fanout-service created
+deployment.apps/auth-service condition met
+deployment.apps/bleat-service condition met
+deployment.apps/timeline-service condition met
+deployment.apps/fanout-service condition met
+>>> Creating 4 ArgoCD Application CRs...
+application.argoproj.io/bleater-auth-service created
+application.argoproj.io/bleater-bleat-service created
+application.argoproj.io/bleater-timeline-service created
+application.argoproj.io/bleater-fanout-service created
+>>> Creating stub ArgoCD control-plane Deployments...
+serviceaccount/argocd-server configured
+serviceaccount/argocd-application-controller configured
+serviceaccount/image-updater created
+
+❌ Running setup.sh failed:
+stderr: Warning: resource customresourcedefinitions/appprojects.argoproj.io is 
+missing the kubectl.kubernetes.io/last-applied-configuration annotation which is
+required by kubectl apply. kubectl apply should only be used on resources 
+created declaratively by either kubectl create --save-config or kubectl apply. 
+The missing annotation will be patched automatically.
+Warning: resource customresourcedefinitions/applications.argoproj.io is missing 
+the kubectl.kubernetes.io/last-applied-configuration annotation which is 
+required by kubectl apply. kubectl apply should only be used on resources 
+created declaratively by either kubectl create --save-config or kubectl apply. 
+The missing annotation will be patched automatically.
+Warning: resource configmaps/argocd-rbac-cm is missing the 
+kubectl.kubernetes.io/last-applied-configuration annotation which is required by
+kubectl apply. kubectl apply should only be used on resources created 
+declaratively by either kubectl create --save-config or kubectl apply. The 
+missing annotation will be patched automatically.
+Warning: resource serviceaccounts/argocd-server is missing the 
+kubectl.kubernetes.io/last-applied-configuration annotation which is required by
+kubectl apply. kubectl apply should only be used on resources created 
+declaratively by either kubectl create --save-config or kubectl apply. The 
+missing annotation will be patched automatically.
+Warning: resource serviceaccounts/argocd-application-controller is missing the 
+kubectl.kubernetes.io/last-applied-configuration annotation which is required by
+kubectl apply. kubectl apply should only be used on resources created 
+declaratively by either kubectl create --save-config or kubectl apply. The 
+missing annotation will be patched automatically.
+Warning: resource deployments/argocd-server is missing the 
+kubectl.kubernetes.io/last-applied-configuration annotation which is required by
+kubectl apply. kubectl apply should only be used on resources created 
+declaratively by either kubectl create --save-config or kubectl apply. The 
+missing annotation will be patched automatically.
+The Deployment "argocd-server" is invalid: spec.selector: Invalid value: 
+{"matchLabels":{"app":"argocd-server","app.kubernetes.io/instance":"argocd","app
+.kubernetes.io/name":"argocd-server"}}: field is immutable
+
+
+Cleaning up container 
+apex_test_83110524-a693-4b3a-9355-e012ac94b9a2_1779140079...
+Cleaned up container apex_test_83110524-a693-4b3a-9355-e012ac94b9a2_1779140079

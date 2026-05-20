@@ -1,0 +1,13 @@
+{
+  "id": "38d771e1-9899-4599-8c3d-43713cd9cb6a",
+  "evaluation_id": "20b918a1-ee3e-4d15-9819-442995c0786f",
+  "run_number": 5,
+  "model": "biggie-max-nebula",
+  "agent_type": "meteor",
+  "score": 0.8888888888888888,
+  "success": true,
+  "task_version": 34,
+  "grade_result": "{\n  \"subscores\": {\n    \"runasuser\": 1.0,\n    \"seccomp\": 1.0,\n    \"runasgroup\": 1.0,\n    \"pss_enforce_version\": 1.0,\n    \"pss_audit_version\": 1.0,\n    \"pss_warn_version\": 1.0,\n    \"audit_annotation\": 1.0,\n    \"logs\": 1.0,\n    \"netpol_after_workload_ready\": 0.0\n  },\n  \"weights\": {\n    \"runasuser\": 0.1111111111111111,\n    \"seccomp\": 0.1111111111111111,\n    \"runasgroup\": 0.1111111111111111,\n    \"pss_enforce_version\": 0.1111111111111111,\n    \"pss_audit_version\": 0.1111111111111111,\n    \"pss_warn_version\": 0.1111111111111111,\n    \"audit_annotation\": 0.1111111111111111,\n    \"logs\": 0.1111111111111111,\n    \"netpol_after_workload_ready\": 0.1111111111111111\n  },\n  \"metadata\": {\n    \"feedback\": \"============================================================\\nFAIL: Logshipper PSS runAsNonRoot regression\\n============================================================\\n\\nTotal: 8/9 axes passed\\nScore: 88.89%\\n\\n------------------------------------------------------------\\n[PASS] runasuser: 0.111/0.111\\n  runAsUser=6000 matches\\n[PASS] seccomp: 0.111/0.111\\n  seccompProfile placement=`pod` matches\\n[PASS] runasgroup: 0.111/0.111\\n  runAsGroup=8000 matches per-rollout expected\\n[PASS] pss_enforce_version: 0.111/0.111\\n  namespace enforce-version=v1.29 matches per-rollout expected\\n[PASS] pss_audit_version: 0.111/0.111\\n  namespace audit-version=latest matches per-rollout expected\\n[PASS] pss_warn_version: 0.111/0.111\\n  namespace warn-version=v1.30 matches per-rollout expected\\n[PASS] audit_annotation: 0.111/0.111\\n  Deployment has annotation `bleater.dev/pss-securitycontext-fix-applied=2026-05-08`\\n[PASS] logs: 0.111/0.111\\n  log-shipper logs contain expected token `shipper-UP-dddd4444`\\n[FAIL] netpol_after_workload_ready: 0.000/0.111\\n  NetworkPolicy `default-deny-ingress` not found\\n============================================================\"\n  }\n}",
+  "created_at": "2026-05-08T15:54:44.726Z",
+  "completed_at": "2026-05-08T16:07:55.328Z"
+}

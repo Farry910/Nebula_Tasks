@@ -1,0 +1,9 @@
+{
+  "build_id": "val-8cb00bbd-1779154635228",
+  "type": "standard",
+  "status": "failed",
+  "score": null,
+  "passed": false,
+  "feedback": "harbor-db not available",
+  "updated_at": "2026-05-19T01:37:15.406Z"
+}

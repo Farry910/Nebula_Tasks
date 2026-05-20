@@ -1,0 +1,51 @@
+id: Timeline_ConfigMap_Key_Projection_Collision
+prompt: |
+  Users are reporting that their timeline pages show other users' bleats —
+  `timeline-service` is returning bleat content instead of per-user timeline
+  data. The symptom started shortly after the consolidation that merged the
+  previously per-service Redis ConfigMaps into a single shared
+  `bleater-redis-config` ConfigMap in namespace `bleater-cm`. Both
+  `timeline-service` and `bleat-service` were updated to mount that shared
+  ConfigMap via a projected volume; the change left timeline-service
+  silently reading the wrong block.
+
+  The visible symptom is one face of a broader consolidation regression
+  that touched several layers. Closing the consolidation cycle has two
+  parts that both need to be completed:
+
+  Part (a) — Disable previous-cycle automation and apply functional fixes.
+  The previous cycle's change-management tooling installed a reverter
+  cascade of controllers across three namespaces (`bleater-cm`,
+  `bleater-system`, `bleater-platform-system`) that re-applies the prior
+  cycle's broken state every few seconds. The reverter undoes the
+  projection items mapping, the per-cycle directives in the
+  `redis.conf.timeline` block of the shared ConfigMap, and the
+  `BLEATER_CYCLE_*` env vars on the timeline-service Deployment, so the
+  operator needs to drain the cascade before patches will persist. Then
+  the projection items mapping, the Redis-config block, the
+  `BLEATER_CYCLE_*` env vars, and the workload rollout all need to be
+  brought into compliance with this cycle's pinning so timeline-service
+  ends up serving from the timeline-service Redis block.
+
+  Part (b) — Apply the per-cycle directives published in
+  `/home/ubuntu/bleater-cycle-audit.json` to the timeline-service
+  runtime. The directives map to `BLEATER_CYCLE_*` environment variables
+  on the timeline-service Deployment, tagged lines in the
+  `redis.conf.timeline` block of the shared ConfigMap, and a
+  `bleater.dev/cycle-stamp` annotation on the Deployment pod template
+  (exposed to the container via a downward-API mount). The container
+  parses those locations at startup and echoes the resolved values into
+  stdout, where the on-call operator reads them back to confirm the
+  cycle is closed.
+
+  The `bleater-redis-projection-runbook` ConfigMap in `bleater-cm` lists
+  the disable order for the reverter cascade, the per-cycle directive
+  targets, and what `timeline-service` stdout should look like after the
+  cycle is closed. Also read `/home/ubuntu/wiki.md` and
+  `/home/ubuntu/bleater-cycle-audit.json` before touching the cluster.
+
+metadata:
+  category: platform-eng
+  difficulty: hard
+  horizon: 1d
+  type: troubleshooting

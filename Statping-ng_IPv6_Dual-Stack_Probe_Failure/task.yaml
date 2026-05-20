@@ -1,0 +1,26 @@
+id: Statping-ng_IPv6_Dual-Stack_Probe_Failure
+prompt: |
+  [Context]
+  You are a DevOps engineer working on Bleater, a social media platform deployed
+  on Kubernetes (k3s). The platform uses PostgreSQL, Redis, and RabbitMQ as core
+  infrastructure services.
+
+  [TASK]
+  Statping-ng shows problems for some Bleater dependency checks; the app side
+  looks healthy. Investigate from the workstation and cluster; start with
+  `/home/ubuntu/wiki.md` and follow any internal references it points to.
+  Expect to use **kubectl** to find operational docs that are not on disk.
+  **Roll parameters** for this instance live in ConfigMap **`bleater-roll-manifest`**
+  (`bleater`), key **`roll.json`** (check interval, FQDN/port hints,
+  **`redis_headless_fqdn`**, optional `require_public_monitors`). Each dependency
+  is scored separately (partial credit if only some are fixed). A full pass
+  requires all three to match the contract and probe successfully.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: medium
+  horizon: 1h

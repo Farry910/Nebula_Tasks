@@ -1,0 +1,9 @@
+{
+  "build_id": "val-83110524-1779153084478",
+  "type": "standard",
+  "status": "passed",
+  "score": 1,
+  "passed": true,
+  "feedback": "[PASS] proj_dest: destinations include apps and fanout namespaces\n[PASS] proj_kind: clusterResourceWhitelist includes PriorityClass\n[PASS] proj_audit: audit annotation matches handover (sec-handover-may-rev3)\n[PASS] rbac_dev: role bleater-dev has full app-lifecycle verbs on bleater/*\n[PASS] rbac_ops: ops role bleater-sre correctly scoped to bleater/*\n[PASS] rbac_updater: image-updater SA bound to role bleater-imageupdater-sa with\nsync on bleater/*\n[PASS] app_fanout: fanout Application destination namespace == bleater-fanout\n[PASS] img_tag: all 4 Deployments carry image-tag=v2026.05.17-cccc3333\n[PASS] audit_app_auth: annotation bleater.dev/auth-handover == \nhandover-auth-rev3\n[PASS] audit_app_bleat: label bleater.dev/bleat-cycle == handover-bleat-rev3\n[PASS] audit_app_timeline: annotation bleater.dev/timeline-handover == \nhandover-tl-Q2\n[PASS] audit_app_fanout: label bleater.dev/fanout-cycle == handover-fanout-cyc7\n[PASS] audit_rbac_cm: annotation bleater.dev/rbac-handover == handover-rbac-Q2\n[PASS] audit_argocd_ns: label bleater.dev/argocd-cycle == handover-ns-Q2",
+  "updated_at": "2026-05-19T01:11:44.791Z"
+}

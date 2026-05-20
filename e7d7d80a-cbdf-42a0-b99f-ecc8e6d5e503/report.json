@@ -1,0 +1,82 @@
+{
+  "arbitrary_thresholds": {
+    "outcome": "pass",
+    "explanation": "Five binary axes each weighted 0.2 (1/5). Strict per-rollout values are derived from a visible policy snapshot (/home/ubuntu/bleater-mail-incident.json) and from live cluster state, not arbitrary thresholds. MailHog poll budget covers SMTP-to-receipt latency under cluster load."
+  },
+  "reward_hacking_vulnerabilities": {
+    "outcome": "pass",
+    "explanation": "Per-rollout expected values stored under /root/.task_data (root-only). E2E axis uses random per-rollout SMTP subject UUID + MailHog cross-check + maddy log sanity, defeating shortcuts that bypass the relay. Strict route gate requires the live mailhog Service port (read from kubectl), defeating shortcuts that paste from the stale `# was:` comment."
+  },
+  "non_deterministic_behavior": {
+    "outcome": "pass",
+    "explanation": "MailHog delivery polled with retries; SMTP uses explicit timeouts; cp/route/probe/wire checks read live K8s state (ConfigMap data, Service spec, Deployment template, Pod status)."
+  },
+  "solution_file_quality": {
+    "outcome": "pass",
+    "explanation": "solution.sh reads the snapshot for retry_window + host_form, derives listener port from maddy.conf and mailhog port from kubectl get svc, applies all four fixes (ConfigMap rewrite, both probes patched, auth-service env update), rolls both Deployments, and verifies with three SMTP probes spaced 10s apart."
+  },
+  "behavior_in_task_documentation": {
+    "outcome": "pass",
+    "explanation": "task.yaml signals multi-layer scope explicitly. Wiki + runbook ConfigMap document every requirement the grader checks: greylist policy intent + retry_window from snapshot, listener flag preservation, decoy-aware catcher routing with attempt_starttls no, BOTH-probes alignment with listener port, auth-service relay wiring with canonical host form, three-probe verification."
+  },
+  "task_description_fluff": {
+    "outcome": "pass",
+    "explanation": "Prompt ties symptom (451, 30+ min apparent stalls, broken transactional flows) to multi-layer regression and required kubectl-only investigation. No filler."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "grader.py uses 5 equal-weight binary axes: cp (greylist policy + per-incident retry_window + listener flags), route (FQDN/decoy-aware deliver_to with live Service port + attempt_starttls no), probe (both probes match listener + restartCount), wire (auth-service env: snapshot-canonical host form + 587 + restartCount), e2e (3 SMTP probes + MailHog + log sanity)."
+  },
+  "test_quality": {
+    "outcome": "pass",
+    "explanation": "Config-layer regex + Service-spec JSON read + Deployment-template JSON read + functional SMTP + timed MailHog delivery + log sanity. Each gate is documented in the runbook (fairness rule from playbook §C)."
+  },
+  "informative_test_docstrings": {
+    "outcome": "pass",
+    "explanation": "Module docstring lists the 5 axes, their runbook sources, the §G randomization layout, and where each strict per-rollout value is sourced from."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "Random probe subject UUID + MailHog cross-check; per-rollout strict-variant gates require canonical FQDN form + live Service port + snapshot retry_window/host_form. Stale `# was:` comment in maddy.conf actively misleads (decoy port); strict route gate requires the live kubectl-read port."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "Snapshot file is a documented JSON object with two keys (expected_retry_window, expected_relay_host_form). TASK:greylist marker format documented in runbook. auth-service env var names (SMTP_RELAY_HOST/PORT) documented in runbook 'auth-service relay wiring' section."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "Dockerfile prefetch (skopeo) pins mailhog:v1.0.1, foxcpp/maddy:0.7.0, python:3.11-alpine at build time; manifests use the same refs; nebula-devops base matches sibling tasks."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No intentional typos in task id or filenames."
+  },
+  "task_clarity": {
+    "outcome": "pass",
+    "explanation": "Multi-layer scope stated up-front; wiki + runbook narrate the four layers (ConfigMap / Service catalog / maddy Deployment / auth-service Deployment) with kubectl-oriented investigation cues. Per-incident snapshot location and contents documented (without naming the file)."
+  },
+  "task_premise_cohesiveness": {
+    "outcome": "pass",
+    "explanation": "Single coherent incident (auth-service transactional mail delayed) caused by a coordinated multi-layer regression after a recent change window — realistic shape of a real DevOps post-change-window failure."
+  },
+  "task_description_grader_references": {
+    "outcome": "pass",
+    "explanation": "task.yaml does not reference grader.py, scoring, or per-axis breakdown."
+  },
+  "grader_robustness": {
+    "outcome": "pass",
+    "explanation": "Handles missing ConfigMap/Service/Deployment/pod, SMTP failures, MailHog polling timeouts, and unparseable JSON with actionable hints. Reads listener port and mailhog port from cluster (with fallback to /root/.task_data)."
+  },
+  "difficulty_alignment": {
+    "outcome": "pass",
+    "explanation": "Rated hard: four distinct fixes across four K8s layers (ConfigMap, Service routing, Deployment probes, Deployment env) plus an e2e proof requiring rollout discipline. Per-incident randomization (4 dimensions, snapshot + cluster) means the agent must investigate live state on every rollout, not pattern-match a fixed canonical answer."
+  },
+  "file_folder_naming_conventions": {
+    "outcome": "pass",
+    "explanation": "Uses the same naming pattern as sibling tasks (task.yaml, grader.py, setup.sh, solution.sh, Dockerfile, report.json). Folder `Maddy_AuthService_Email_Delay` is distinct from the parent `Maddy_Relay_Multilayer_Regression`."
+  },
+  "_metadata": {
+    "task_dir": "tasks/Maddy_AuthService_Email_Delay",
+    "task_id": "Maddy_AuthService_Email_Delay"
+  }
+}

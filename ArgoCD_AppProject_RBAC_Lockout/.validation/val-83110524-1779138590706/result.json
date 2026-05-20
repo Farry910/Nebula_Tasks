@@ -1,0 +1,9 @@
+{
+  "build_id": "val-83110524-1779138590706",
+  "type": "standard",
+  "status": "failed",
+  "score": null,
+  "passed": false,
+  "feedback": "auth-service not available \u2014 diagnostics:",
+  "updated_at": "2026-05-18T21:09:50.889Z"
+}

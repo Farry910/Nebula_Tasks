@@ -1,0 +1,25 @@
+Local validation flow for Maddy_AuthService_Email_Delay.
+Run from /home/fernandodanielglobaljob/apex/tasks (NOT inside the task folder).
+
+  export HORIZON_API_KEY="$(cat tasks/env.json)"
+
+  # 1. task.yaml syntax (catches §H.3 — local oracle never parses task.yaml)
+  python3 -c "import yaml; yaml.safe_load(open('tasks/Maddy_AuthService_Email_Delay/task.yaml'))"
+
+  # 2. Local oracle — setup.sh + solution.sh + grader.py end-to-end (no MCP)
+  horizon tasks validate -m local -a oracle --no-server tasks/Maddy_AuthService_Email_Delay
+
+  # 3. Hosted oracle — full cloud setup including MCP startup, image cache,
+  #     task.yaml parse, grader import (catches what local oracle misses)
+  horizon tasks validate -m hosted -a oracle --wait --poll-interval 15 \
+      tasks/Maddy_AuthService_Email_Delay
+
+  # 4. Push (new task — prompts for mini-batch UUID + name; pipe non-interactively):
+  printf '<MINI_BATCH_UUID>\nMaddy_AuthService_Email_Delay\n' | \
+      horizon tasks push tasks/Maddy_AuthService_Email_Delay
+
+  # 5. Diagnostic local debug eval (when hosted submit returns "failed" with
+  #     score=null and empty transcripts — exposes the real MCP error trace):
+  horizon evaluations run <task_id> --runs 1 --model biggie-max-nebula \
+      --agent meteor --debug --skip-validation --no-cleanup --no-stream 2>&1 \
+      | tee /tmp/local_eval.log

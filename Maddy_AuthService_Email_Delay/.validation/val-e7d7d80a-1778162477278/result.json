@@ -1,0 +1,9 @@
+{
+  "build_id": "val-e7d7d80a-1778162477278",
+  "type": "standard",
+  "status": "passed",
+  "score": 1,
+  "passed": true,
+  "feedback": "============================================================\nPASS: Maddy auth-service email-delay multilayer regression\n============================================================",
+  "updated_at": "2026-05-07T14:01:17.431Z"
+}

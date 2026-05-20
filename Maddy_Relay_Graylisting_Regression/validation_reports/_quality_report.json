@@ -1,0 +1,17 @@
+{
+  "task_id": "",
+  "timestamp": "2026-04-21T17:50:25.377786+00:00",
+  "qualit_save_quality_report_check_results": {
+    "error": "LLM call failed: No authentication found. Set HORIZON_API_KEY or run 'horizon login'."
+  },
+  "summary": {
+    "total_checks": 0,
+    "passed_checks": 0,
+    "failed_checks": 0,
+    "na_checks": 0,
+    "has_errors": true,
+    "error_message": "LLM call failed: No authentication found. Set HORIZON_API_KEY or run 'horizon login'."
+  },
+  "components_analyzed": {},
+  "model_used": "biggie-plus"
+}

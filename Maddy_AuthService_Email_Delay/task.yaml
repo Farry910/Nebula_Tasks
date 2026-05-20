@@ -1,0 +1,41 @@
+id: Maddy_AuthService_Email_Delay
+prompt: |
+  On-call: **auth-service** in Bleater's k3s cluster can't get password-reset
+  or email-verification mail out. From auth-service's pod, SMTP submissions to
+  the in-cluster relay return **451 temporary defer**, and end-to-end delivery
+  is stuck for 30+ minutes — sometimes silent. User-visible registration and
+  password-recovery flows are functionally broken.
+
+  The visible 451 is one symptom of a broader regression: a recent change
+  window touched several layers of the mail stack at once — the Maddy
+  ConfigMap (greylist policy), the catcher Service catalog in the namespace,
+  and the auth-service Deployment (relay-target env). The fix is documented
+  as a configuration-and-audit cycle: rewrite the relay's greylist policy,
+  restore the outbound route to the live catcher, and rewire auth-service
+  at the relay (not the catcher).
+
+  Read **`/home/ubuntu/wiki.md`** and the **`bleater-mail-runbook`** ConfigMap
+  in namespace **`mail`**. Use **kubectl** only (non-interactive) to
+  investigate every layer of the mail path and **complete two things**:
+
+  1. **Apply the per-layer configuration fix** — the relay's `maddy.conf`
+     (greylist + outbound delivery target) and the auth-service Deployment
+     (relay-target env vars). Each fix is documented in the runbook under
+     its corresponding section. Investigate any other broken cluster state
+     the runbook calls out and remediate as the runbook describes (the
+     graded layers are the three above, but a real on-call engineer
+     stabilizes the relay end-to-end).
+  2. **Apply the per-incident audit-trail markers** the runbook specifies
+     under "Per-incident policy state" — Bleater's migration tooling treats
+     a cycle as incomplete if the markers are missing, and the cycle's
+     scoring derives from the configuration-and-audit state.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: hard
+  horizon: 1.5d
+  type: troubleshooting

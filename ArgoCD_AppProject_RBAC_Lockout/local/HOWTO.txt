@@ -1,0 +1,36 @@
+Local checks for ArgoCD_AppProject_RBAC_Lockout
+=================================================
+
+These files are NOT part of the Horizon task bundle (see ../.dockerignore).
+
+1) Validate task.yaml YAML syntax (catches §H.3 indentation pitfalls)
+     python3 -c "import yaml; yaml.safe_load(open('tasks/ArgoCD_AppProject_RBAC_Lockout/task.yaml'))"
+
+2) horizon tasks validate (local oracle)
+   The CLI bind-mounts $PWD/tasks -> /mcp_server/tasks inside the container.
+   Run it from the repo directory that CONTAINS the `tasks/` folder
+   (e.g. .../apex/tasks), NOT from inside this task folder.
+
+     cd /home/fernandodanielglobaljob/apex/tasks
+     horizon tasks validate -m local -a oracle --no-server \
+       tasks/ArgoCD_AppProject_RBAC_Lockout
+
+   The Dockerfile bakes workload images via skopeo prefetch.
+   Rebuild after Dockerfile changes:
+     horizon tasks validate -m local -a oracle --force ...
+
+3) Hosted oracle (catches what local oracle misses — task.yaml parse,
+   MCP startup, image-cache differences):
+     horizon tasks validate -m hosted -a oracle --wait \
+       --poll-interval 15 tasks/ArgoCD_AppProject_RBAC_Lockout
+
+4) Manual exec into running container (debug)
+     horizon tasks validate -m local -a oracle --keep-container \
+       tasks/ArgoCD_AppProject_RBAC_Lockout
+     docker exec -it <container_name> bash
+
+5) After-fix probes (inside the container after solution.sh runs)
+     kubectl -n argocd get appproject -o yaml
+     kubectl -n argocd get configmap argocd-rbac-cm -o yaml
+     kubectl -n argocd get application -o yaml
+     kubectl get deployment -A -l app.kubernetes.io/part-of=bleater-platform

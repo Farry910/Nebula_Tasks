@@ -1,0 +1,9 @@
+{
+  "build_id": "val-deba56d6-1779255942779",
+  "type": "standard",
+  "status": "failed",
+  "score": 0,
+  "passed": false,
+  "feedback": "============================================================\nFAIL: Timeline ConfigMap key-projection collision\n============================================================",
+  "updated_at": "2026-05-20T06:11:09.998Z"
+}

@@ -1,0 +1,31 @@
+id: Grafana_PSS_DNS_Regression
+prompt: |
+  On-call: Bleater's **Grafana** in the **`observability`** namespace shows
+  **"No data"** across every dashboard that depends on Prometheus or Loki.
+  Datasource health checks (Configuration → Data sources → Save & test)
+  return **`dial tcp: lookup prometheus.observability.svc … no such host`**
+  for both **Prometheus** and **Loki**.
+
+  The Grafana pod is **Running** and **Ready**. The deployment manifest is
+  valid YAML and ArgoCD reports it as Synced/Healthy. CoreDNS itself is
+  fine — a debugging pod with default `dnsPolicy: ClusterFirst` resolves
+  the same Service names without issue. The regression appeared after a
+  recent **Pod Security Standards** migration that re-applied the Grafana
+  Deployment under a new `restricted` PSS profile.
+
+  Investigate from the workstation and the cluster. Read
+  **`/home/ubuntu/wiki.md`** and the **`bleater-observability-runbook`**
+  ConfigMap in the **`observability`** namespace. Use **kubectl** only
+  (non-interactive) to find what's actually wrong with the Grafana pod's
+  DNS, fix it, roll the workload, and prove that both datasources return
+  green health checks.
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: medium
+  horizon: 1d
+  type: troubleshooting

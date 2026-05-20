@@ -1,0 +1,41 @@
+id: Maddy_TLS_Cert_Renewal_Cycle
+prompt: |
+  On-call: Bleater's certificate-policy enforcement flagged the **maddy** mail
+  relay's TLS server certificate as non-compliant for this incident cycle.
+  The current server cert in the `bleater-mail-tls` Secret was provisioned
+  during a previous cycle with parameters that do NOT match this incident's
+  per-incident audit — wrong Common Name, wrong SAN set, wrong key algorithm
+  (legacy RSA-2048), and wrong validity period. Per Bleater's
+  certificate-rotation policy, the cycle is considered open until the
+  server cert is regenerated to match today's audit-specified parameters.
+
+  The maddy relay listens for SMTP submission on port 587 in namespace
+  `mail`. The relay's cert is signed by Bleater's internal mail CA, whose
+  CA cert + signing key are stored in the `bleater-mail-ca` Secret in the
+  same namespace; use them to issue a fresh, policy-compliant server cert.
+
+  Read **`/home/ubuntu/wiki.md`** and the **`bleater-mail-runbook`** ConfigMap
+  in namespace **`mail`**. Use **kubectl** and **openssl** (non-interactive)
+  to regenerate the relay's TLS server certificate per the per-incident
+  certificate specification the runbook describes (under "Per-incident
+  certificate policy"). Then rotate the Secret and restart maddy so the new
+  certificate is served. The per-incident operator-set parameters are:
+
+  - Subject Common Name (CN)
+  - Subject Alternative Names (SAN DNS list)
+  - Key algorithm and parameters
+  - Validity period in days
+  - Signature hash algorithm
+  - extendedKeyUsage set
+  - keyUsage set
+  - Subject DN organization (O)
+
+  ## Constraints
+  - Do NOT use interactive commands (-i or -it flags)
+  - Air-gapped environment - no external internet access
+
+metadata:
+  category: platform-eng
+  difficulty: hard
+  horizon: 1.5d
+  type: troubleshooting

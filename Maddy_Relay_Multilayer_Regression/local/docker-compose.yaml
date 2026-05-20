@@ -1,0 +1,30 @@
+# Local smoke: same images/ports style as setup.sh (Maddy 2525, mapped 1587 on host).
+services:
+  mailhog:
+    image: docker.io/mailhog/mailhog:v1.0.1
+    ports:
+      - "18025:8025"
+
+  maddy:
+    image: docker.io/foxcpp/maddy:0.7.0
+    # Image ENTRYPOINT is /bin/maddy; only pass args here (duplicating the binary breaks startup).
+    command: ["-config", "/config/maddy.conf", "run"]
+    volumes:
+      - ./maddy-good.conf:/config/maddy.conf:ro
+    ports:
+      - "1587:2525"
+    depends_on:
+      - mailhog
+
+  verify:
+    image: docker.io/library/python:3.11-alpine
+    environment:
+      MADDY_HOST: maddy
+      SMTP_PORT: "2525"
+      MAILHOG_API: http://mailhog:8025/api/v2/messages
+    volumes:
+      - ./smtp_verify.py:/work/smtp_verify.py:ro
+    command: ["python3", "/work/smtp_verify.py"]
+    depends_on:
+      - maddy
+      - mailhog

@@ -1,0 +1,51 @@
+Timeline_ConfigMap_Key_Projection_Collision — local dev commands
+
+== Environment ==
+Working dir for all `horizon` commands:
+    /home/fernandodanielglobaljob/apex/tasks/
+
+HORIZON_API_KEY:
+    export HORIZON_API_KEY="$(cat tasks/env.json)"
+
+== Pre-push gate (run from /home/fernandodanielglobaljob/apex/tasks/) ==
+
+# 1. YAML syntax (catches §H.3 in the playbook)
+python3 -c "import yaml; yaml.safe_load(open('tasks/Timeline_ConfigMap_Key_Projection_Collision/task.yaml'))"
+
+# 2. Local oracle (skipped per user preference — push directly and use cloud eval)
+#    Re-enable if cloud rollouts come back empty (mcp_agent.py:82 RuntimeError):
+horizon tasks validate -m local -a oracle --no-server tasks/Timeline_ConfigMap_Key_Projection_Collision
+
+# 3. Hosted oracle (for catching MCP startup / task.yaml parse / image-cache issues)
+horizon tasks validate -m hosted -a oracle --wait --poll-interval 15 tasks/Timeline_ConfigMap_Key_Projection_Collision
+
+== Push ==
+
+# First push (new task) — provide mini-batch UUID + task name non-interactively
+printf '<MINI_BATCH_UUID>\nTimeline_ConfigMap_Key_Projection_Collision\n' | \
+  horizon tasks push tasks/Timeline_ConfigMap_Key_Projection_Collision
+
+# Subsequent pushes (new version) — no prompts, metadata.json carries the IDs
+horizon tasks push tasks/Timeline_ConfigMap_Key_Projection_Collision
+
+== Eval (operator-only — billed) ==
+
+horizon evaluations submit <task_id> --model biggie-max-nebula --runs 10 \
+  --agent-type meteor --watch
+
+horizon rollouts pull <task_id> --limit 10
+
+== Cloud-failure diagnostic (empty transcripts, score=null) ==
+
+horizon evaluations run <task_id> --runs 1 --model biggie-max-nebula \
+  --agent meteor --debug --skip-validation --no-cleanup --no-stream 2>&1 | tee /tmp/local_eval.log
+
+== Key file locations ==
+
+setup.sh                — broken state + per-rollout randomization (pure bash)
+solution.sh             — oracle fix (must score 1.0)
+grader.py               — 6 binary axes, equal weights
+task.yaml               — agent prompt (run yaml.safe_load before every push)
+Dockerfile              — base image + python:3.11-alpine prefetch
+local/HINTS.md          — Tier-1 spoilers + Tier-2 shipping prose
+local/TUNING_HISTORY.md — empirical audit trail

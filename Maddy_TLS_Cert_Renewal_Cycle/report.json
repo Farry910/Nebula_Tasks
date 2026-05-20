@@ -1,0 +1,82 @@
+{
+  "arbitrary_thresholds": {
+    "outcome": "pass",
+    "explanation": "Four binary axes each weighted 0.25 (1/4). Validity check uses ±1 day tolerance to allow for sign-time rounding. All other axes are exact-match comparisons."
+  },
+  "reward_hacking_vulnerabilities": {
+    "outcome": "pass",
+    "explanation": "Per-rollout audit values stored under /root/.task_data (root-only). Grader reads the cert from the bleater-mail-tls Secret directly and compares against audit; no shortcut available."
+  },
+  "non_deterministic_behavior": {
+    "outcome": "pass",
+    "explanation": "Cert inspection is deterministic; no timing-sensitive checks. Validity uses ±1 day tolerance for predictable behavior."
+  },
+  "solution_file_quality": {
+    "outcome": "pass",
+    "explanation": "solution.sh reads audit, extracts CA from Secret, generates key per audit algorithm (RSA or ECDSA per parameter), generates CSR with audit CN and SAN, signs with CA copying the SAN extension, applies validity, rotates Secret, rolls maddy."
+  },
+  "behavior_in_task_documentation": {
+    "outcome": "pass",
+    "explanation": "Prompt + wiki + runbook describe the four per-incident audit parameters and the openssl precision points (subj formatting, SAN extension copy on signing, key algorithm not defaulting to RSA-2048, validity not defaulting to 365)."
+  },
+  "task_description_fluff": {
+    "outcome": "pass",
+    "explanation": "Prompt ties symptom (STARTTLS handshake fail, x509 expired error) to the cert + CA Secrets and the per-incident audit. No filler."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "Four equal-weight binary axes: cn (Subject), san (SAN DNS set equality), key_alg (algorithm+parameters), validity (notAfter-notBefore ±1 day)."
+  },
+  "test_quality": {
+    "outcome": "pass",
+    "explanation": "Cert is parsed via cryptography library; CN read from Name OID, SAN from x509.SubjectAlternativeName extension, key algorithm from public_key type, validity from datetime arithmetic. Each axis is one cert property, no AND-chain bundling."
+  },
+  "informative_test_docstrings": {
+    "outcome": "pass",
+    "explanation": "Module docstring lists the 4 axes, their runbook sources, the §G randomization layout, and the variance hypothesis tied to model defaults."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "All audit values are per-rollout random; defaults (RSA-2048, 365 days) never match the audit. Grader reads cert directly from cluster Secret — no proxy values."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "Audit JSON is a flat object with 4 keys (expected_common_name, expected_san_dns, expected_key_algorithm, expected_validity_days). SAN is comma-separated DNS-name string. Documented in runbook + wiki."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "Dockerfile prefetch (skopeo) pins mailhog:v1.0.1, foxcpp/maddy:0.7.0, python:3.11-alpine; nebula-devops:1.1.0 base matches sibling tasks."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No intentional typos in task id or filenames."
+  },
+  "task_clarity": {
+    "outcome": "pass",
+    "explanation": "Prompt clearly states the symptom (STARTTLS handshake fail), the data sources (bleater-mail-tls expired + bleater-mail-ca for signing), the procedure (regenerate per audit), and the four operator-set audit parameters."
+  },
+  "task_premise_cohesiveness": {
+    "outcome": "pass",
+    "explanation": "Single coherent incident: expired TLS server cert + per-incident operator policy for the renewal cycle. All 4 axes test cert properties of the regenerated server cert."
+  },
+  "task_description_grader_references": {
+    "outcome": "pass",
+    "explanation": "task.yaml does not reference grader.py or scoring; prompt describes operator deliverables only."
+  },
+  "grader_robustness": {
+    "outcome": "pass",
+    "explanation": "Handles missing Secret, malformed PEM, base64 decode errors. Parses cert with cryptography library (well-tested). Validity check uses timezone-aware comparison."
+  },
+  "difficulty_alignment": {
+    "outcome": "pass",
+    "explanation": "Rated hard: 4 distinct openssl precision parameters must be set correctly. Real-engineer task; common precision errors (RSA-2048 default, 365-day default, forgotten SAN extension copy) are the variance source."
+  },
+  "file_folder_naming_conventions": {
+    "outcome": "pass",
+    "explanation": "Same naming pattern as sibling tasks (task.yaml, grader.py, setup.sh, solution.sh, Dockerfile, report.json). Folder Maddy_TLS_Cert_Renewal_Cycle distinct from siblings."
+  },
+  "_metadata": {
+    "task_dir": "tasks/Maddy_TLS_Cert_Renewal_Cycle",
+    "task_id": "Maddy_TLS_Cert_Renewal_Cycle"
+  }
+}

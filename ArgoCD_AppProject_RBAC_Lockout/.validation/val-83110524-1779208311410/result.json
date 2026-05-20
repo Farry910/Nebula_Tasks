@@ -1,0 +1,9 @@
+{
+  "build_id": "val-83110524-1779208311410",
+  "type": "standard",
+  "status": "passed",
+  "score": 1,
+  "passed": true,
+  "feedback": "[PASS] proj_dest: destinations include apps and fanout namespaces\n[PASS] rbac_dev: role bleater-developers has full app-lifecycle verbs on \nbleater-team-proj/*\n[PASS] rbac_updater: image-updater SA bound to role bleater-imageupdater-sa with\nsync on bleater-team-proj/*\n[PASS] app_fanout: fanout Application destination namespace == bleater-fanout\n[PASS] img_tag_auth: bleater-apps/auth-service image-tag == v2026.05.17-cccc3333\n[PASS] img_tag_bleat: bleater-apps/bleat-service image-tag == \nv2026.05.17-cccc3333\n[PASS] img_tag_timeline: bleater-apps/timeline-service image-tag == \nv2026.05.17-cccc3333\n[PASS] img_tag_fanout: bleater-fanout/fanout-service image-tag == \nv2026.05.17-cccc3333\n[PASS] audit_app_auth: annotation bleater.dev/auth-handover == \nhandover-auth-rev3\n[PASS] audit_app_bleat: label bleater.dev/bleat-cycle == handover-bleat-Q2\n[PASS] audit_app_timeline: annotation bleater.dev/timeline-handover == \nhandover-tl-rev3\n[PASS] audit_app_fanout: label bleater.dev/fanout-cycle == handover-fanout-Q2\n[PASS] audit_rbac_cm: annotation bleater.dev/rbac-handover == handover-rbac-rev3\n[PASS] audit_argocd_ns: label bleater.dev/argocd-cycle == handover-ns-rev3\n[PASS] audit_dep_auth: annotation bleater.dev/dep-handover == \ndep-auth-rev3-stamp\n[PASS] audit_dep_bleat: label bleater.dev/dep-cycle == dep-bleat-Q2-stamp\n[PASS] audit_dep_timeline: annotation bleater.dev/dep-handover == \ndep-tl-cyc7-stamp\n[PASS] audit_dep_fanout: label bleater.dev/dep-cycle == dep-fanout-cyc7-stamp\n[PASS] audit_apps_ns: label bleater.dev/ns-cycle == ns-apps-rev3-stamp\n[PASS] audit_fanout_ns: annotation bleater.dev/ns-handover == ns-fanout-Q2-stamp",
+  "updated_at": "2026-05-19T16:31:51.652Z"
+}

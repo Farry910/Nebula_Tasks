@@ -1,0 +1,9 @@
+{
+  "build_id": "val-28b192c7-1778507270875",
+  "type": "standard",
+  "status": "failed",
+  "score": null,
+  "passed": false,
+  "feedback": "0700006C:configuration file routines:NCONF_get_string:no",
+  "updated_at": "2026-05-11T13:47:51.121Z"
+}

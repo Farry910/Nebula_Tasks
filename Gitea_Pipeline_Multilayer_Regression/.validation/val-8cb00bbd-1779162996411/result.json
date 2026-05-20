@@ -1,0 +1,9 @@
+{
+  "build_id": "val-8cb00bbd-1779162996411",
+  "type": "standard",
+  "status": "failed",
+  "score": 0.5,
+  "passed": false,
+  "feedback": "============================================================\nFAIL: Bleater CI/CD multilayer regression\n============================================================",
+  "updated_at": "2026-05-19T03:56:56.780Z"
+}

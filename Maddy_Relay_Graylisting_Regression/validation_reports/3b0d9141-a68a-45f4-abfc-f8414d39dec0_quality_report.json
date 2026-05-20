@@ -1,0 +1,17 @@
+{
+  "task_id": "3b0d9141-a68a-45f4-abfc-f8414d39dec0",
+  "timestamp": "2026-04-21T18:26:08.551634+00:00",
+  "qualit_save_quality_report_check_results": {
+    "error": "LLM call failed: 'content'"
+  },
+  "summary": {
+    "total_checks": 0,
+    "passed_checks": 0,
+    "failed_checks": 0,
+    "na_checks": 0,
+    "has_errors": true,
+    "error_message": "LLM call failed: 'content'"
+  },
+  "components_analyzed": {},
+  "model_used": "biggie"
+}
